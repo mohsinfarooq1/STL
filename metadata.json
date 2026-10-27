@@ -1,0 +1,6 @@
+{
+  "name": "Support to Lead - Domiciliary Care & Supported Living",
+  "description": "CQC-registered domiciliary care and supported living provider in Oldham and Greater Manchester, delivering high-quality person-centred support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
