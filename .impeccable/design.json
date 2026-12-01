@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T15:52:00.000Z",
+  "title": "Design System: Support to Lead",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Civic Cobalt",
+        "canonical": "#0A3679",
+        "tonalRamp": ["#041229", "#061A3A", "#0A3679", "#174B99", "#3B6EC0", "#769EE0", "#B9CEF2", "#EEF4FC"]
+      },
+      "primary-deep": {
+        "role": "primary",
+        "displayName": "Midnight Cobalt",
+        "canonical": "#061A3A",
+        "tonalRamp": ["#020B1A", "#061A3A", "#0B2959", "#153D7D", "#2E5B9E", "#678EC7", "#AFC6E8", "#E9F0FA"]
+      },
+      "accent-marigold": {
+        "role": "secondary",
+        "displayName": "Warm Marigold",
+        "canonical": "#D97706",
+        "tonalRamp": ["#451A03", "#78350F", "#B45309", "#D97706", "#F59E0B", "#FBBF24", "#FDE68A", "#FEF3C7"]
+      },
+      "canvas-linen": {
+        "role": "neutral",
+        "displayName": "Architectural Linen",
+        "canonical": "#FBF9F5",
+        "tonalRamp": ["#1C1917", "#44403C", "#78716C", "#A8A29E", "#D6D3D1", "#E7E5E4", "#F4EFE6", "#FBF9F5"]
+      },
+      "ink-slate": {
+        "role": "neutral",
+        "displayName": "Deep Ink Slate",
+        "canonical": "#161E2E",
+        "tonalRamp": ["#0B101A", "#161E2E", "#29354D", "#475266", "#6B768A", "#99A2B3", "#CBD1DC", "#F1F3F7"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Outfit Display", "purpose": "Page titles and section headings." },
+      "headline": { "displayName": "Outfit Headline", "purpose": "Secondary section headers and dialog titles." },
+      "title": { "displayName": "Outfit Card Title", "purpose": "Service cards, value items, and card headers." },
+      "body": { "displayName": "Plus Jakarta Sans", "purpose": "Readable multi-paragraph copy and Easy Read text." },
+      "label": { "displayName": "Plus Jakarta Sans (Tabular)", "purpose": "Tabular metrics, phone numbers, CQC IDs, and hourly rates." }
+    },
+    "shadows": [
+      {
+        "name": "overlay-elevation",
+        "value": "0 20px 50px rgba(28, 25, 23, 0.14)",
+        "purpose": "Reserved strictly for floating dialogs, select popovers, and the 3D CardStack deck."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-editorial",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hero load stagger and slide transitions within 100-300ms settling budget."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary call-to-action for Make a Referral and form submissions.",
+      "html": "<button class=\"ds-btn-primary\">Make a Referral</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.5rem; padding: 0.5rem 1rem; border-radius: 0.5rem; background: var(--primary, #0A3679); color: var(--primary-foreground, #FFFFFF); font-family: var(--font-sans, sans-serif); font-size: 0.875rem; font-weight: 600; border: none; cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s ease; } .ds-btn-primary:hover { background: var(--cobalt-deep, #061A3A); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ring, #0A3679); outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary button used for Learn More actions and table selectors.",
+      "html": "<button class=\"ds-btn-secondary\">Learn More</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.5rem; padding: 0.5rem 1rem; border-radius: 0.5rem; background: var(--secondary, #F4EFE6); color: var(--secondary-foreground, #161E2E); border: 1px solid var(--border, rgba(22, 30, 46, 0.12)); font-family: var(--font-sans, sans-serif); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 0.18s ease, border-color 0.18s ease; } .ds-btn-secondary:hover { background: #EAE2D3; } .ds-btn-secondary:focus-visible { outline: 2px solid var(--ring, #0A3679); outline-offset: 2px; }"
+    },
+    {
+      "name": "Amber Accessibility Button",
+      "kind": "button",
+      "refersTo": "button-amber",
+      "description": "High-visibility amber button for Easy Read active state and hero actions on dark cobalt.",
+      "html": "<button class=\"ds-btn-amber\">Easy Read: ON</button>",
+      "css": ".ds-btn-amber { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2rem; padding: 0.375rem 0.75rem; border-radius: 0.375rem; background: #FBBF24; color: #0C0A09; border: 1px solid rgba(217, 119, 6, 0.4); font-family: var(--font-sans, sans-serif); font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: background-color 0.18s ease; } .ds-btn-amber:hover { background: #FCD34D; } .ds-btn-amber:focus-visible { outline: 2px solid var(--ring, #0A3679); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Accessible form input with hairline border and Cobalt focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"e.g. David Williams\" />",
+      "css": ".ds-input { width: 100%; height: 2.5rem; padding: 0.5rem 0.875rem; border-radius: 0.5rem; border: 1px solid var(--input, rgba(22, 30, 46, 0.18)); background: var(--background, #FBF9F5); color: var(--foreground, #161E2E); font-size: 0.875rem; outline: none; transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; } .ds-input::placeholder { color: rgba(71, 82, 102, 0.7); } .ds-input:focus-visible { background: var(--card, #FFFFFF); border-color: var(--ring, #0A3679); box-shadow: 0 0 0 3px rgba(10, 54, 121, 0.2); }"
+    },
+    {
+      "name": "Surface Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Frosted claymorphic card aligned with Warm Linen and Paper surfaces.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Personal Care</h3><p class=\"ds-card-desc\">Dignified, respectful domiciliary care with daily living routines.</p></div>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; border-radius: 26px; backdrop-filter: blur(7px); background-color: rgba(255, 255, 255, 0.5); color: var(--card-foreground, #161E2E); border: 1px solid rgba(22, 30, 46, 0.1); box-shadow: 24px 24px 56px 0px rgba(28, 25, 23, 0.08), inset -8px -8px 16px 0px rgba(28, 25, 23, 0.06), inset 0px 11px 28px 0px rgb(255, 255, 255); transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s ease, border-color 0.25s ease; } .ds-card:hover { box-shadow: 28px 28px 64px 0px rgba(28, 25, 23, 0.14), inset -8px -8px 16px 0px rgba(28, 25, 23, 0.09), inset 0px 11px 28px 0px rgb(255, 255, 255); } .ds-card:active { transform: scale(0.985); border-color: var(--primary, #0A3679); } .ds-card-title { margin: 0; font-family: var(--font-display, sans-serif); font-size: 1.125rem; font-weight: 600; } .ds-card-desc { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--muted-foreground, #475266); }"
+    },
+    {
+      "name": "Top Utility Bar",
+      "kind": "nav",
+      "description": "Midnight Cobalt accessibility bar housing service descriptor, telephone, text sizing, Easy Read, and Contrast controls.",
+      "html": "<div class=\"ds-topbar\"><span>Domiciliary Care &amp; Supported Living</span><span class=\"ds-topbar-phone\">07738 549752</span></div>",
+      "css": ".ds-topbar { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1.5rem; background: var(--cobalt-deep, #061A3A); color: #DBEAFE; font-size: 0.75rem; font-weight: 500; } .ds-topbar-phone { color: #FFFFFF; font-family: var(--font-sans, sans-serif); font-weight: 600; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Warm Civic Sanctuary",
+    "overview": "Support to Lead's visual language balances approachable domestic warmth with the clinical reliability expected of a CQC Good-rated adult social care provider. Rather than sterile hospital white or generic SaaS gradients, the interface rests on an alternating rhythm of warm architectural linen (#FBF9F5) and crisp paper white (#FFFFFF), anchored by deep civic cobalt (#0A3679) and warm marigold (#D97706) highlights for high-intent accessibility controls and calls to action.",
+    "keyCharacteristics": [
+      "Warm architectural linen (#FBF9F5) and tinted stone (#F4EFE6) alternated with clean white paper surfaces.",
+      "Trusted civic cobalt (#0A3679 / #061A3A) reserved for primary navigation focus, CTAs, and footer authority.",
+      "Single-elevation surfaces separated by crisp hairline borders (rgba(22, 30, 46, 0.12)) rather than heavy drop shadows.",
+      "Full-bleed community photography paired with clean tabular numerals (Plus Jakarta Sans) for phone numbers, metrics, and regulatory IDs."
+    ],
+    "rules": [
+      {
+        "name": "The 10% Cobalt Accent Rule",
+        "body": "Civic cobalt and marigold never tint large content areas unnecessarily; the 60% neutral linen/white canvas lets human photography and clean typography breathe while keeping CTAs unmistakable.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Theme Contrast Rule",
+        "body": "Every interactive foreground/background pair maintains WCAG AA (>= 4.5:1) at default settings and escalates via pure token overrides (high-contrast) without distorting photography filters.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heading Stands Alone Rule",
+        "body": "Major section and page headings (h1, h2) never sit under decorative uppercase kicker/eyebrow labels; the heading and supporting paragraph establish context directly.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Elevation Rule",
+        "body": "Static cards never combine 1px borders with wide ambient drop shadows; depth on static sections comes from surface tint shifts (#FFFFFF vs #F4EFE6 vs #FBF9F5) and hairline borders.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternate .bg-paper-ruled and .bg-editorial-linen backgrounds between adjacent homepage sections.",
+      "Do use tabular-nums with Plus Jakarta Sans / Outfit for telephone numbers, CQC IDs, hourly pay rates, and QA percentages.",
+      "Do pair every form with clear client-side validation and explicit recovery messaging (role=\"alert\").",
+      "Do theme browser surfaces (::selection, caret-color, :focus-visible, text-underline-offset) from the cobalt and marigold palette."
+    ],
+    "donts": [
+      "Don't place uppercase eyebrow/kicker labels above headings (h1, h2, h3).",
+      "Don't place two-axis grid-line CSS gradients behind sections, footers, or banners.",
+      "Don't combine 1px borders with wide soft shadows on static cards.",
+      "Don't shrink interactive dots, text-size toggles, or buttons below comfortable hit targets (>= 24px WCAG AA minimum)."
+    ]
+  }
+}

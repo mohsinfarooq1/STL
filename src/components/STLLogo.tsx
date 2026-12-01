@@ -12,8 +12,8 @@ export const STLLogo: React.FC<STLLogoProps> = ({
   size = 'md'
 }) => {
   const isLight = variant === 'light';
-  const textColor = isLight ? '#FFFFFF' : '#0F172A';
-  const accentColor = isLight ? '#93C5FD' : '#0A3679';
+  const textColor = isLight ? '#FFFFFF' : '#161E2E';
+  const accentColor = isLight ? '#FCD34D' : '#0A3679';
 
   const heights = {
     sm: 'h-8',
@@ -22,38 +22,38 @@ export const STLLogo: React.FC<STLLogoProps> = ({
   };
 
   return (
-    <div className={`inline-flex items-center gap-2.5 font-sans select-none ${heights[size]} ${className}`}>
-      {/* Bold Stylised STL mark */}
-      <div className="flex items-center tracking-tight">
-        <span 
-          className="font-extrabold text-2xl md:text-3xl tracking-tighter leading-none"
+    <div className={`inline-flex items-center gap-2.5 select-none ${heights[size]} ${className}`}>
+      {/* Clean Display STL Monogram */}
+      <div className="flex items-center">
+        <span
+          className="font-display font-bold text-2xl md:text-[1.75rem] tracking-tight leading-none"
           style={{ color: textColor }}
         >
           STL
         </span>
       </div>
 
-      {/* Subtle vertical separator */}
-      <div 
-        className="w-px h-6 md:h-7 opacity-30"
-        style={{ backgroundColor: isLight ? '#FFFFFF' : '#475569' }}
+      {/* Hairline vertical rule */}
+      <div
+        className="w-px h-6 md:h-7"
+        style={{ backgroundColor: isLight ? 'rgba(255,255,255,0.28)' : 'rgba(22,30,46,0.22)' }}
       />
 
       {/* Stacked Wordmark SUPPORT TO LEAD */}
-      <div className="flex flex-col justify-center leading-none">
-        <span 
+      <div className="flex flex-col justify-center leading-none font-sans">
+        <span
           className="text-[9px] md:text-[10px] font-bold tracking-[0.22em] uppercase leading-tight"
           style={{ color: textColor }}
         >
           SUPPORT
         </span>
-        <span 
-          className="text-[7.5px] md:text-[8.5px] font-semibold tracking-[0.28em] uppercase leading-tight my-px"
+        <span
+          className="text-[7.5px] md:text-[8.5px] font-bold tracking-[0.28em] uppercase leading-tight my-px"
           style={{ color: accentColor }}
         >
           TO
         </span>
-        <span 
+        <span
           className="text-[9px] md:text-[10px] font-bold tracking-[0.22em] uppercase leading-tight"
           style={{ color: textColor }}
         >

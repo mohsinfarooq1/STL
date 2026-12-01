@@ -1,40 +1,92 @@
-import React, { useState } from 'react';
-import { 
-  Heart, 
-  GraduationCap, 
-  CalendarClock, 
-  ShieldCheck, 
-  Sparkles, 
-  CheckCircle2, 
-  Mail, 
-  Phone, 
-  Send, 
-  ArrowRight, 
-  Quote, 
-  Users 
+import React, { useState, useRef } from 'react';
+import {
+  Heart,
+  GraduationCap,
+  CalendarClock,
+  ShieldCheck,
+  CheckCircle2,
+  Send,
+  ArrowRight,
+  Quote,
+  Users,
+  Award,
+  MapPin,
+  Check
 } from 'lucide-react';
 import { CONTACT_INFO } from '../data/careData';
+import { OurPartnersSection } from './OurPartnersSection';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/src/components/ui/card';
+import { Button } from '@/src/components/ui/button';
+import { Input } from '@/src/components/ui/input';
+import { Label } from '@/src/components/ui/label';
+import { Textarea } from '@/src/components/ui/textarea';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/src/components/ui/select';
+import { Separator } from '@/src/components/ui/separator';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/src/components/ui/table';
 
 interface WorkingWithUsPageProps {
   easyRead: boolean;
 }
 
 export const WorkingWithUsPage: React.FC<WorkingWithUsPageProps> = ({ easyRead }) => {
+  const applicationFormRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
-    position: 'Support Worker (Full-Time)',
-    hasExperience: 'no',
-    hasCareCertificate: 'no',
-    canDrive: 'no',
+    position: 'Senior Carer – Supported Living (Vacancy 1 of 2)',
+    qualification: 'NVQ / Level 3 Health & Social Care (or higher)',
+    hasExperience: 'yes',
+    hasCareCertificate: 'yes',
+    canDrive: 'yes',
     notes: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const selectRoleAndApply = (roleName: string) => {
+    setFormData(prev => ({ ...prev, position: roleName }));
+    if (applicationFormRef.current) {
+      applicationFormRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.name.trim()) {
+      setFormError('Please enter your full name.');
+      return;
+    }
+    if (!formData.phone.trim() || formData.phone.trim().replace(/\D/g, '').length < 9) {
+      setFormError('Please enter a valid contact phone number (at least 9 digits).');
+      return;
+    }
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setFormError('Please enter a valid email address.');
+      return;
+    }
+    setFormError(null);
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
@@ -42,364 +94,549 @@ export const WorkingWithUsPage: React.FC<WorkingWithUsPageProps> = ({ easyRead }
     }, 600);
   };
 
+  const vacancyOverview = [
+    {
+      role: 'Senior Carer / Senior Support Worker',
+      setting: 'Supported Living Services',
+      hours: 'Full-Time (37.5 hrs)',
+      pay: '£13.80 – £14.80 / hr + sleep-in',
+      value: 'Senior Carer – Supported Living (Vacancy 1 of 2)',
+    },
+    {
+      role: 'Senior Carer – Community & Domiciliary',
+      setting: 'Domiciliary Home Visits',
+      hours: 'Full-Time (37.5 hrs)',
+      pay: '£13.80 – £14.80 / hr + 45p/mi',
+      value: 'Senior Carer – Community & Domiciliary (Vacancy 2 of 2)',
+    },
+    {
+      role: 'Support Worker',
+      setting: 'Supported Living & Home Care',
+      hours: 'Full-Time / Part-Time / Bank',
+      pay: 'Paid induction & Care Certificate',
+      value: 'Support Worker (Full-Time)',
+    },
+  ];
+
   return (
-    <div className="py-10 md:py-16 bg-white min-h-[70vh]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
+    <div className="pt-12 md:pt-16 bg-editorial-linen min-h-[70vh]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-12 md:pb-16">
+
         {/* Page Header */}
-        <div className="max-w-2xl mx-auto text-center space-y-2">
-          <span className="text-xs font-bold tracking-widest text-[#0A3679] uppercase">
-            CAREERS & TEAM CULTURE
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        <div className="max-w-2xl mx-auto text-center space-y-2.5">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">
             Working With Us
           </h1>
-          <div className="w-12 h-1 bg-[#0A3679] mx-auto rounded-full" />
-          <p className="text-sm sm:text-base text-slate-600 font-normal pt-1">
-            Join a supportive, values-led care provider in Oldham. We invest in our people, respect your personal commitments, and help you build a meaningful career in social care.
+          <p className="text-sm sm:text-base text-muted-foreground font-normal max-w-xl mx-auto">
+            Join a supportive, values-led care team in Oldham. We invest in our people, respect your personal commitments, and help you build a rewarding career in social care.
           </p>
         </div>
 
-        {/* Website-Wide Easy Read Banner & Illustration (When Easy Read is ON) */}
-        {easyRead && (
-          <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 shadow-xs">
-            <div className="w-36 sm:w-44 aspect-square rounded-xl overflow-hidden border border-amber-200 shrink-0 bg-white">
-              <img
-                src="/src/assets/images/easy_read_friendly_care_1793108162969.jpg"
-                alt="Easy Read friendly support worker illustration"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="space-y-2 text-slate-800">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded">
-                Easy Read
-              </span>
-              <h2 className="text-2xl font-extrabold text-slate-900">
-                Join Our Friendly Team
-              </h2>
-              <ul className="space-y-1.5 text-sm sm:text-base font-medium">
-                <li>• We are kind to our staff and help you learn new skills.</li>
-                <li>• You get proper training and support every day.</li>
-                <li>• We listen to you and give you flexible times to work.</li>
-                <li>• You help people do the things they love!</li>
-              </ul>
-            </div>
-          </div>
-        )}
-
         {/* 4 Pillars of Working at Support to Lead */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-6 space-y-3 hover:border-blue-300 transition-colors">
-            <div className="w-11 h-11 rounded-lg bg-blue-100/80 text-[#0A3679] flex items-center justify-center">
-              <Heart className="w-5 h-5" />
+          <Card className={`p-6 gap-4 transition-colors ${easyRead ? 'border-amber-400' : 'hover:border-primary/45'}`}>
+            <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200/60">
+              <Heart className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">
-              Values-Based Recruitment
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              We prioritize compassion, dignity, respect, and commitment over previous care experience alone. If you care deeply about people, we will provide all the mentoring and qualifications you need to thrive.
-            </p>
-          </div>
+            <CardHeader>
+              <CardTitle className="text-xl">
+                {easyRead ? 'Kindness & Caring Heart' : 'Values-Based Recruitment'}
+              </CardTitle>
+              <CardDescription>
+                {easyRead
+                  ? 'You do not need years of care experience to join us. If you are kind, polite, and truly care about helping people, we will teach you everything!'
+                  : 'We prioritize compassion, dignity, respect, and commitment over previous care experience alone. If you care deeply about people, we will provide all the mentoring and qualifications you need to thrive.'}
+              </CardDescription>
+            </CardHeader>
+          </Card>
 
-          <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-6 space-y-3 hover:border-blue-300 transition-colors">
-            <div className="w-11 h-11 rounded-lg bg-amber-100/80 text-amber-800 flex items-center justify-center">
-              <GraduationCap className="w-5 h-5" />
+          <Card className={`p-6 gap-4 transition-colors ${easyRead ? 'border-amber-400' : 'hover:border-primary/45'}`}>
+            <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200/60">
+              <GraduationCap className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">
-              Training & Funded Qualifications
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Full induction, complete Care Certificate, and funded Level 2, 3, and 5 Diplomas in Health and Social Care. Our Clinical Lead provides hands-on observation and pathways into nursing and specialized care roles.
-            </p>
-          </div>
+            <CardHeader>
+              <CardTitle className="text-xl">
+                {easyRead ? 'Full Paid Training & Support' : 'Training & Professional Development'}
+              </CardTitle>
+              <CardDescription>
+                {easyRead
+                  ? 'We pay you while you train. Our Clinical Lead and managers show you step-by-step how to support people safely, take medicines, and learn new skills.'
+                  : 'Full induction, complete Care Certificate, and specialist care training modules tailored to each role. Our Clinical Lead provides hands-on observation, regular supervision, and clear pathways into advanced care roles.'}
+              </CardDescription>
+            </CardHeader>
+          </Card>
 
-          <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-6 space-y-3 hover:border-blue-300 transition-colors">
-            <div className="w-11 h-11 rounded-lg bg-emerald-100/80 text-emerald-800 flex items-center justify-center">
-              <CalendarClock className="w-5 h-5" />
+          <Card className={`p-6 gap-4 transition-colors ${easyRead ? 'border-amber-400' : 'hover:border-primary/45'}`}>
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200/60">
+              <CalendarClock className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">
-              Flexible Rotas for Real Life
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              We understand family life. We accommodate staff with school-age children and caring duties with predictable hours, plus thoughtful rota adjustments for religious observances including Ramadan, Eid, and Christmas.
-            </p>
-          </div>
+            <CardHeader>
+              <CardTitle className="text-xl">
+                {easyRead ? 'Flexible Work Times' : 'Flexible Rotas for Real Life'}
+              </CardTitle>
+              <CardDescription>
+                {easyRead
+                  ? 'We understand family life. We give you predictable rotas that fit around your children and caring duties, plus time off for holidays and religious festivals.'
+                  : 'We understand family life. We accommodate staff with school-age children and caring duties with predictable hours, plus thoughtful rota adjustments for religious observances including Ramadan, Eid, and Christmas.'}
+              </CardDescription>
+            </CardHeader>
+          </Card>
 
-          <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-6 space-y-3 hover:border-blue-300 transition-colors">
-            <div className="w-11 h-11 rounded-lg bg-purple-100/80 text-purple-800 flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5" />
+          <Card className={`p-6 gap-4 transition-colors ${easyRead ? 'border-amber-400' : 'hover:border-primary/45'}`}>
+            <div className="w-12 h-12 rounded-xl bg-secondary text-primary flex items-center justify-center border border-border">
+              <ShieldCheck className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">
-              Permanent Familiar Teams
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Permanent familiar teams and staff matched and suited to each person we support. 100% of staff receive regular one-to-one supervision, alongside responsive 24/7 management support.
-            </p>
-          </div>
+            <CardHeader>
+              <CardTitle className="text-xl">
+                {easyRead ? 'Friendly Familiar Teams' : 'Permanent Familiar Teams'}
+              </CardTitle>
+              <CardDescription>
+                {easyRead
+                  ? 'You work with regular friendly colleagues and support the same familiar individuals. Our managers are on-call 24 hours a day to help and guide you.'
+                  : 'Permanent familiar teams and staff matched and suited to each person we support. All staff receive regular one-to-one supervision, alongside responsive 24/7 management support.'}
+              </CardDescription>
+            </CardHeader>
+          </Card>
         </div>
 
-        {/* What Our Support Workers Say - Authentic Survey Quotes */}
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
-          <div className="text-center space-y-1">
-            <span className="text-xs font-bold tracking-widest text-[#0A3679] uppercase">
-              ANNUAL QUALITY ASSURANCE SURVEY
-            </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+        {/* What Our Support Workers Say */}
+        <Card className="p-6 sm:p-8 gap-6">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl sm:text-3xl">
               What Our Support Workers Say
+            </CardTitle>
+          </CardHeader>
+
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              '"Whenever I have any problems either my house routine, my kids, and my job, my organisation helps me. The company gives workers flexibility so staff can work without pressure."',
+              '"Management listens to concerns and is supportive in difficult times. I know concerns are listened to, taken seriously, and action is taken. I\'ve seen real change after feedback."',
+              '"The company has been good to me especially when I needed support during difficult times in my personal life. Personal beliefs and values are genuinely respected here."',
+              '"I\'m proud to be learning and doing things I never expected to do in my life. Management is helpful with staff in trainings... we get courses regularly to update our knowledge."'
+            ].map((quote, idx) => (
+              <div key={idx} className="bg-secondary/70 p-5 rounded-xl border border-border space-y-3">
+                <Quote className="w-5 h-5 text-primary/40" />
+                <p className="font-display text-sm sm:text-base text-foreground italic leading-relaxed">
+                  {quote}
+                </p>
+                <div className="pt-2.5 border-t border-border flex items-center justify-between text-xs">
+                  <span className="font-semibold text-foreground">Support Worker</span>
+                  <span className="text-muted-foreground">Annual Quality Assurance Survey</span>
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        {/* Current Vacancies */}
+        <div className="space-y-6">
+          <div className="text-center space-y-2 max-w-2xl mx-auto">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+              Senior Carer Vacancies (2 Positions)
             </h2>
+            <p className="text-sm text-muted-foreground font-normal">
+              We are actively hiring two experienced, empathetic Senior Carers to guide our frontline teams, mentor support workers, and maintain our high standard of person-centred care in Oldham.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-2">
-              <Quote className="w-5 h-5 text-blue-500/70" />
-              <p className="text-sm text-slate-700 italic leading-relaxed">
-                "Whenever I have any problems either my house routine, my kids, and my job, my organisation helps me. The company gives workers flexibility so staff can work without pressure."
-              </p>
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-900">Support Worker</span>
-                <span className="text-slate-500">Annual Quality Assurance Survey</span>
-              </div>
-            </div>
+          {/* Open Roles Overview Table */}
+          <Card className="p-6 gap-4">
+            <CardHeader>
+              <CardTitle className="text-lg">Current Opportunities Overview</CardTitle>
+              <CardDescription className="text-xs">
+                Compare open care roles across Supported Living and Domiciliary Services in Oldham.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="rounded-xl border border-border overflow-hidden">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Role</TableHead>
+                    <TableHead>Service Setting</TableHead>
+                    <TableHead>Contract</TableHead>
+                    <TableHead>Pay &amp; Benefits</TableHead>
+                    <TableHead className="text-right">Action</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {vacancyOverview.map((v) => (
+                    <TableRow key={v.value}>
+                      <TableCell className="font-semibold text-foreground">{v.role}</TableCell>
+                      <TableCell className="text-muted-foreground">{v.setting}</TableCell>
+                      <TableCell className="tabular-nums text-xs font-medium">{v.hours}</TableCell>
+                      <TableCell className="tabular-nums text-xs text-primary font-semibold">{v.pay}</TableCell>
+                      <TableCell className="text-right">
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => selectRoleAndApply(v.value)}
+                        >
+                          Select
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
 
-            <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-2">
-              <Quote className="w-5 h-5 text-blue-500/70" />
-              <p className="text-sm text-slate-700 italic leading-relaxed">
-                "Management listens to concerns and is supportive in difficult times. I know concerns are listened to, taken seriously, and action is taken. I've seen real change after feedback."
-              </p>
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-900">Support Worker</span>
-                <span className="text-slate-500">Annual Quality Assurance Survey</span>
-              </div>
-            </div>
+          {/* Grid of the 2 Senior Carer Roles */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Vacancy 1 */}
+            <Card className="p-6 justify-between gap-5 hover:border-primary/45 transition-colors">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs border-b border-border pb-3">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-amber-800 uppercase tracking-wider">
+                    <Award className="w-3.5 h-3.5 text-amber-600" />
+                    <span>Vacancy 1 of 2 · Supported Living</span>
+                  </span>
+                  <span className="font-semibold tabular-nums text-emerald-800">
+                    Full-Time (37.5 hrs)
+                  </span>
+                </div>
 
-            <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-2">
-              <Quote className="w-5 h-5 text-blue-500/70" />
-              <p className="text-sm text-slate-700 italic leading-relaxed">
-                "The company has been good to me especially when I needed support during difficult times in my personal life. Personal beliefs and values are genuinely respected here."
-              </p>
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-900">Support Worker</span>
-                <span className="text-slate-500">Annual Quality Assurance Survey</span>
-              </div>
-            </div>
+                <div>
+                  <h3 className="font-display text-xl font-semibold text-foreground">
+                    Senior Carer / Senior Support Worker
+                  </h3>
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
+                    <MapPin className="w-3.5 h-3.5 text-primary" />
+                    <span>Supported Living Services · Oldham &amp; Greater Manchester</span>
+                  </div>
+                </div>
 
-            <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-2">
-              <Quote className="w-5 h-5 text-blue-500/70" />
-              <p className="text-sm text-slate-700 italic leading-relaxed">
-                "I'm proud to be learning and doing things I never expected to do in my life. Management is helpful with staff in trainings... we get courses regularly to update our knowledge."
-              </p>
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-900">Support Worker</span>
-                <span className="text-slate-500">Annual Quality Assurance Survey</span>
+                <div className="p-4 bg-secondary rounded-xl border border-border text-xs text-muted-foreground space-y-1">
+                  <div className="font-bold tabular-nums text-foreground flex items-center gap-1.5 text-sm">
+                    <span>£13.80 – £14.80 / hour</span>
+                    <span className="text-xs font-normal text-muted-foreground">(DOE) + sleep-in allowance</span>
+                  </div>
+                  <p>Plus leadership progression pathways, paid breaks, and company pension.</p>
+                </div>
+
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Lead shift teams supporting adults with learning disabilities and complex needs in our friendly supported living residences. You will foster an empowering home atmosphere where each person thrives.
+                </p>
+
+                <div className="space-y-2 text-xs text-foreground pt-3 border-t border-border">
+                  <div className="font-bold">Key Responsibilities:</div>
+                  {[
+                    'Coordinate daily shift rotas, handovers, and community activities',
+                    'Administer medication and lead MAR chart / compliance audits',
+                    'Update person-centred care plans, outcome logs, and risk assessments',
+                    'Direct liaison with Clinical Lead, family circles, and social workers'
+                  ].map((item) => (
+                    <div key={item} className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="text-xs text-muted-foreground bg-background p-3.5 rounded-xl border border-border">
+                  <strong className="text-foreground">Requirements:</strong> NVQ / Level 3 in Health and Social Care (or near completion) + 1+ year experience in supported living / learning disabilities.
+                </div>
               </div>
-            </div>
+
+              <Button
+                type="button"
+                onClick={() => selectRoleAndApply('Senior Carer – Supported Living (Vacancy 1 of 2)')}
+                className="w-full"
+              >
+                <span>Apply for Supported Living Senior Role</span>
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Card>
+
+            {/* Vacancy 2 */}
+            <Card className="p-6 justify-between gap-5 hover:border-primary/45 transition-colors">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs border-b border-border pb-3">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-primary uppercase tracking-wider">
+                    <Award className="w-3.5 h-3.5 text-primary" />
+                    <span>Vacancy 2 of 2 · Community Care</span>
+                  </span>
+                  <span className="font-semibold tabular-nums text-emerald-800">
+                    Full-Time (37.5 hrs)
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-display text-xl font-semibold text-foreground">
+                    Senior Carer – Community &amp; Domiciliary
+                  </h3>
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
+                    <MapPin className="w-3.5 h-3.5 text-primary" />
+                    <span>Domiciliary Home Visits · Oldham &amp; Surrounding Boroughs</span>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-secondary rounded-xl border border-border text-xs text-muted-foreground space-y-1">
+                  <div className="font-bold tabular-nums text-primary flex items-center gap-1.5 text-sm">
+                    <span>£13.80 – £14.80 / hour</span>
+                    <span className="text-xs font-normal text-muted-foreground">+ paid mileage (45p/mi)</span>
+                  </div>
+                  <p>Plus paid travel time, weekend enhancements, and company smartphone.</p>
+                </div>
+
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Support adults in their family homes across Oldham with dignity, respect, and high clinical safety. You will mentor new support workers and ensure our high CQC standards are maintained on every visit.
+                </p>
+
+                <div className="space-y-2 text-xs text-foreground pt-3 border-t border-border">
+                  <div className="font-bold">Key Responsibilities:</div>
+                  {[
+                    'Conduct field spot checks, staff competencies, and care reviews',
+                    'Coordinate community rounds and support complex clinical care calls',
+                    'Shadow and mentor new support workers through their induction',
+                    'Work directly with local GPs, District Nurses, and social care teams'
+                  ].map((item) => (
+                    <div key={item} className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="text-xs text-muted-foreground bg-background p-3.5 rounded-xl border border-border">
+                  <strong className="text-foreground">Requirements:</strong> NVQ / Level 3 in Health and Social Care + UK Driving Licence &amp; car access + experience in domiciliary care.
+                </div>
+              </div>
+
+              <Button
+                type="button"
+                onClick={() => selectRoleAndApply('Senior Carer – Community & Domiciliary (Vacancy 2 of 2)')}
+                className="w-full"
+              >
+                <span>Apply for Community Senior Role</span>
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Card>
           </div>
+
+          {/* Also Hiring Support Workers Banner */}
+          <Card className="p-6 flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="space-y-1 text-center sm:text-left">
+              <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-bold text-foreground">
+                <Users className="w-4 h-4 text-emerald-700" />
+                <span>Also Hiring: Support Workers (Full-Time &amp; Part-Time)</span>
+              </div>
+              <p className="text-xs text-muted-foreground max-w-xl">
+                New to care or looking for rewarding shifts? We provide full induction, paid training, and Care Certificate completion. Values come first!
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => selectRoleAndApply('Support Worker (Full-Time)')}
+            >
+              Apply as Support Worker
+            </Button>
+          </Card>
         </div>
 
-        {/* Current Vacancies & Application Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Vacancy Details (5 cols) */}
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A3679]">
-              <span className="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded font-bold">
-                Actively Hiring
-              </span>
-              <span>Oldham & Greater Manchester</span>
-            </div>
-
-            <h3 className="text-xl font-bold text-slate-900">
-              Support Worker (Full-Time & Part-Time)
-            </h3>
-
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              We are seeking caring, dependable individuals to support adults with learning disabilities, physical disabilities, and health needs in their homes and community.
-            </p>
-
-            <div className="space-y-2 text-xs text-slate-700 pt-2 border-t border-slate-100">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Competitive hourly rates above National Living Wage</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Comprehensive paid induction & shadowing</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Fully funded NVQ / Health & Social Care Diplomas</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Predictable shift patterns & caring-friendly hours</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Direct Clinical Lead oversight & 24/7 on-call</span>
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1">
-              <div><strong>Office Location:</strong> {CONTACT_INFO.address}</div>
-              <div><strong>Email:</strong> <a href={`mailto:${CONTACT_INFO.email}`} className="text-[#0A3679] hover:underline font-semibold">{CONTACT_INFO.email}</a></div>
-              <div><strong>Direct Phone:</strong> <a href={`tel:${CONTACT_INFO.mobile}`} className="text-[#0A3679] hover:underline font-semibold">{CONTACT_INFO.mobileFormatted}</a></div>
-            </div>
-          </div>
-
-          {/* Quick Application Form (7 cols) */}
-          <div className="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-7">
+        {/* Quick Application Form Card */}
+        <div ref={applicationFormRef} id="application-form" className="scroll-mt-24">
+          <Card className="p-6 sm:p-8 gap-6">
             {isSubmitted ? (
-              <div className="py-8 text-center space-y-3">
-                <div className="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-6 h-6" />
+              <div className="py-12 text-center space-y-4 max-w-md mx-auto">
+                <div className="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900">Application Received!</h3>
-                <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Thank you for your interest in joining Support to Lead. Our registered recruitment team in Oldham will review your details and contact you shortly.
+                <h3 className="font-display text-2xl font-semibold text-foreground">Application Received!</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Thank you for applying to join Support to Lead. Our Registered Manager and recruitment team in Oldham will review your information and get in touch within 24–48 hours for an informal discussion.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setIsSubmitted(false)}
-                  className="mt-2 text-xs text-[#0A3679] font-bold underline cursor-pointer"
-                >
-                  Submit another application
-                </button>
+                <div className="p-3 bg-secondary rounded-xl text-xs text-muted-foreground">
+                  Role Applied For: <strong className="text-foreground">{formData.position}</strong>
+                </div>
+                <Button type="button" variant="link" size="sm" onClick={() => setIsSubmitted(false)}>
+                  Submit another application or update details
+                </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-1">
-                  <h3 className="text-lg font-bold text-slate-900">
-                    Apply or Register Your Interest
+              <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                <div className="border-b border-border pb-4 space-y-1">
+                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-foreground">
+                    Apply for Senior Carer or Support Worker Roles
                   </h3>
-                  <p className="text-xs text-slate-600">
-                    No complicated forms needed. Fill in your details and we will get in touch for an informal discussion.
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    No complicated forms or upload required. Share your contact details and qualifications, and we will arrange an informal call.
                   </p>
                 </div>
+                {formError && (
+                  <div
+                    role="alert"
+                    className="rounded-lg border border-destructive/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-destructive"
+                  >
+                    {formError}
+                  </div>
+                )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Full Name *
-                    </label>
-                    <input
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="app-name">Full Name *</Label>
+                    <Input
+                      id="app-name"
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Sarah Khan"
-                      className="w-full text-xs sm:text-sm px-3 py-2 bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-[#0A3679] focus:outline-none"
+                      placeholder="e.g. Rachel Jenkins"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Contact Phone *
-                    </label>
-                    <input
+                  <div className="space-y-1.5">
+                    <Label htmlFor="app-phone">Contact Phone *</Label>
+                    <Input
+                      id="app-phone"
                       type="tel"
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="e.g. 07738 549752"
-                      className="w-full text-xs sm:text-sm px-3 py-2 bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-[#0A3679] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Email Address *
-                    </label>
-                    <input
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="app-email">Email Address *</Label>
+                    <Input
+                      id="app-email"
                       type="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. sarah@example.co.uk"
-                      className="w-full text-xs sm:text-sm px-3 py-2 bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-[#0A3679] focus:outline-none"
+                      placeholder="e.g. rachel@example.co.uk"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Role Preference
-                    </label>
-                    <select
+                  <div className="space-y-1.5">
+                    <Label htmlFor="app-position">Role Applying For *</Label>
+                    <Select
                       value={formData.position}
-                      onChange={(e) => setFormData({ ...formData, position: e.target.value })}
-                      className="w-full text-xs sm:text-sm px-3 py-2 bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-[#0A3679] focus:outline-none"
+                      onValueChange={(val) => setFormData({ ...formData, position: val })}
                     >
-                      <option>Support Worker (Full-Time)</option>
-                      <option>Support Worker (Part-Time)</option>
-                      <option>Support Worker (Weekend / Flexible)</option>
-                    </select>
+                      <SelectTrigger id="app-position">
+                        <SelectValue placeholder="Choose role" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Senior Carer – Supported Living (Vacancy 1 of 2)">
+                          Senior Carer – Supported Living (Vacancy 1 of 2)
+                        </SelectItem>
+                        <SelectItem value="Senior Carer – Community & Domiciliary (Vacancy 2 of 2)">
+                          Senior Carer – Community &amp; Domiciliary (Vacancy 2 of 2)
+                        </SelectItem>
+                        <SelectItem value="Support Worker (Full-Time)">Support Worker (Full-Time)</SelectItem>
+                        <SelectItem value="Support Worker (Part-Time)">Support Worker (Part-Time)</SelectItem>
+                        <SelectItem value="Bank / Flexible Support Worker">Bank / Flexible Support Worker</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-xs">
-                  <div>
-                    <label className="block text-slate-700 font-semibold mb-1">Do you drive?</label>
-                    <select
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="app-qualification">Qualifications Held</Label>
+                    <Select
+                      value={formData.qualification}
+                      onValueChange={(val) => setFormData({ ...formData, qualification: val })}
+                    >
+                      <SelectTrigger id="app-qualification">
+                        <SelectValue placeholder="Select qualification" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="NVQ / Level 3 Health & Social Care (or higher)">
+                          NVQ / Level 3 Health &amp; Social Care (or higher)
+                        </SelectItem>
+                        <SelectItem value="NVQ / Level 2 Health & Social Care">
+                          NVQ / Level 2 Health &amp; Social Care
+                        </SelectItem>
+                        <SelectItem value="Care Certificate">Care Certificate</SelectItem>
+                        <SelectItem value="Level 4 / 5 Leadership">Level 4 / 5 Leadership</SelectItem>
+                        <SelectItem value="Working towards qualification">Working towards qualification</SelectItem>
+                        <SelectItem value="None yet / Keen to train">None yet / Keen to train</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="app-drive">Driving licence &amp; car?</Label>
+                    <Select
                       value={formData.canDrive}
-                      onChange={(e) => setFormData({ ...formData, canDrive: e.target.value })}
-                      className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-xs"
+                      onValueChange={(val) => setFormData({ ...formData, canDrive: val })}
                     >
-                      <option value="yes">Yes</option>
-                      <option value="no">No</option>
-                    </select>
+                      <SelectTrigger id="app-drive">
+                        <SelectValue placeholder="Driving status" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="yes">Yes - Full UK Licence &amp; Car</SelectItem>
+                        <SelectItem value="licence-only">Yes - Licence only (no vehicle)</SelectItem>
+                        <SelectItem value="no">No - Public transport</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
-                  <div>
-                    <label className="block text-slate-700 font-semibold mb-1">Care experience?</label>
-                    <select
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="app-exp">Prior care experience?</Label>
+                    <Select
                       value={formData.hasExperience}
-                      onChange={(e) => setFormData({ ...formData, hasExperience: e.target.value })}
-                      className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-xs"
+                      onValueChange={(val) => setFormData({ ...formData, hasExperience: val })}
                     >
-                      <option value="yes">Yes</option>
-                      <option value="no">No / New to care</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-slate-700 font-semibold mb-1">Care Certificate?</label>
-                    <select
-                      value={formData.hasCareCertificate}
-                      onChange={(e) => setFormData({ ...formData, hasCareCertificate: e.target.value })}
-                      className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-xs"
-                    >
-                      <option value="yes">Yes</option>
-                      <option value="no">Not yet</option>
-                    </select>
+                      <SelectTrigger id="app-exp">
+                        <SelectValue placeholder="Experience" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="yes">2+ years senior / care experience</SelectItem>
+                        <SelectItem value="1-year">1 year care experience</SelectItem>
+                        <SelectItem value="no">New to care (values-first)</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Tell us a little about yourself or your availability
-                  </label>
-                  <textarea
+                <div className="space-y-1.5">
+                  <Label htmlFor="app-notes">
+                    Brief note about your background, availability, or motivation
+                  </Label>
+                  <Textarea
+                    id="app-notes"
                     rows={2}
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    placeholder="e.g. Looking for school-friendly hours, live locally in Oldham..."
-                    className="w-full text-xs sm:text-sm px-3 py-2 bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-[#0A3679] focus:outline-none"
+                    placeholder="e.g. Experienced in medication audits and autism support, living in Oldham, available full-time..."
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-2.5 px-4 bg-[#0A3679] hover:bg-[#082a5e] text-white text-xs sm:text-sm font-bold rounded-lg shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>{isSubmitting ? 'Sending Application...' : 'Submit Application'}</span>
-                </button>
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                  <div className="text-xs text-muted-foreground flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                    <span>Equal opportunity employer. DBS check and references completed prior to starting.</span>
+                  </div>
+
+                  <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto px-7">
+                    <Send className="w-4 h-4" />
+                    <span>{isSubmitting ? 'Sending Application...' : 'Submit Application'}</span>
+                  </Button>
+                </div>
+
+                <Separator />
+
+                <div className="flex flex-wrap items-center justify-between text-xs text-muted-foreground gap-3">
+                  <div>Office: {CONTACT_INFO.address}</div>
+                  <div>Direct Phone: <a href={`tel:${CONTACT_INFO.mobile}`} className="text-primary font-bold tabular-nums hover:underline">{CONTACT_INFO.mobileFormatted}</a></div>
+                  <div>Email: <a href={`mailto:${CONTACT_INFO.email}`} className="text-primary font-bold hover:underline">{CONTACT_INFO.email}</a></div>
+                </div>
               </form>
             )}
-          </div>
+          </Card>
         </div>
 
       </div>
+      <OurPartnersSection easyRead={easyRead} variant="white" />
     </div>
   );
 };

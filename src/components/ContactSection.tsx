@@ -1,6 +1,26 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, CheckCircle2, ShieldCheck, ExternalLink } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { CONTACT_INFO } from '../data/careData';
+import { OurPartnersSection } from './OurPartnersSection';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/src/components/ui/card';
+import { Button } from '@/src/components/ui/button';
+import { Input } from '@/src/components/ui/input';
+import { Label } from '@/src/components/ui/label';
+import { Textarea } from '@/src/components/ui/textarea';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/src/components/ui/select';
+import { Separator } from '@/src/components/ui/separator';
 
 interface ContactSectionProps {
   initialService?: string;
@@ -12,9 +32,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService =
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [role, setRole] = useState('Family Member');
-  const [service, setService] = useState(initialService || 'Supported Living');
+  const [service, setService] = useState(initialService || 'Living in Your Own Home');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   React.useEffect(() => {
     if (initialService) {
@@ -24,236 +45,261 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService =
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !email || !phone) return;
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+
+    if (!trimmedName) {
+      setFormError('Please enter your full name so we know who to ask for.');
+      return;
+    }
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setFormError('Please provide a valid email address so our coordinator can reply.');
+      return;
+    }
+    if (!trimmedPhone || trimmedPhone.replace(/\D/g, '').length < 9) {
+      setFormError('Please provide a valid contact phone number (at least 9 digits).');
+      return;
+    }
+
+    setFormError(null);
     setSubmitted(true);
   };
 
   return (
-    <section id="contact" className="py-10 md:py-14 bg-white border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="max-w-xl mx-auto text-center space-y-1.5 mb-8">
-          <span className="text-xs font-bold tracking-widest text-[#0A3679] uppercase">
-            CONTACT & REFERRALS
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Get in Touch With Us
-          </h2>
-          <div className="w-10 h-1 bg-[#0A3679] mx-auto rounded-full" />
-        </div>
+    <>
+      <section id="contact" className="py-12 md:py-16 bg-paper-ruled">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          
-          {/* Left Column: Office & Direct Contact (5 cols) */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
-              <h3 className="text-base font-bold text-slate-900">
-                Support to Lead Registered Office
-              </h3>
+          {/* Section Header */}
+          <div className="max-w-xl mx-auto text-center space-y-2 mb-10">
+            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-foreground tracking-tight">
+              {easyRead ? 'How to Contact Us' : 'Get in Touch With Us'}
+            </h2>
+            {easyRead && (
+              <p className="text-xs sm:text-sm text-muted-foreground font-medium pt-1">
+                You can call us on the phone, send an email, or write a quick message below. We are always happy to talk to you!
+              </p>
+            )}
+          </div>
 
-              <div className="space-y-3 text-xs sm:text-sm text-slate-700">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100 text-[#0A3679] flex items-center justify-center shrink-0">
-                    <Phone className="w-3.5 h-3.5" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-semibold text-slate-500 block">Mobile & Telephone</span>
-                    <a href={`tel:${CONTACT_INFO.mobile}`} className="text-sm font-bold text-[#0A3679] hover:underline">
-                      {CONTACT_INFO.mobileFormatted}
-                    </a>
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-                <div className="flex items-start gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100 text-[#0A3679] flex items-center justify-center shrink-0">
-                    <Mail className="w-3.5 h-3.5" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-semibold text-slate-500 block">Email</span>
-                    <a href={`mailto:${CONTACT_INFO.email}`} className="text-xs sm:text-sm font-semibold text-slate-800 hover:text-[#0A3679]">
-                      {CONTACT_INFO.email}
-                    </a>
-                  </div>
-                </div>
+            {/* Left Column: Office & Direct Contact (5 cols) */}
+            <div className="lg:col-span-5">
+              <Card className="bg-secondary/70 p-6 gap-4">
+                <CardHeader>
+                  <CardTitle className="text-lg">
+                    Support to Lead Registered Office
+                  </CardTitle>
+                  <CardDescription className="text-xs">
+                    Direct phone and office details for families, social workers, and NHS commissioners.
+                  </CardDescription>
+                </CardHeader>
 
-                <div className="flex items-start gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100 text-[#0A3679] flex items-center justify-center shrink-0">
-                    <MapPin className="w-3.5 h-3.5" />
+                <CardContent className="space-y-4 text-xs sm:text-sm">
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-card border border-border text-primary flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-semibold text-muted-foreground block">
+                        Mobile &amp; Telephone
+                      </span>
+                      <a href={`tel:${CONTACT_INFO.mobile}`} className="text-sm font-bold tabular-nums text-primary hover:underline">
+                        {CONTACT_INFO.mobileFormatted}
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-[10px] font-semibold text-slate-500 block">Office Address</span>
-                    <span className="text-xs sm:text-sm font-semibold text-slate-800 leading-snug block">
-                      {CONTACT_INFO.address}
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-card border border-border text-primary flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-semibold text-muted-foreground block">
+                        Email
+                      </span>
+                      <a href={`mailto:${CONTACT_INFO.email}`} className="text-xs sm:text-sm font-semibold text-foreground hover:text-primary">
+                        {CONTACT_INFO.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-card border border-border text-primary flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-semibold text-muted-foreground block">
+                        Office Address
+                      </span>
+                      <span className="text-xs sm:text-sm font-semibold text-foreground leading-snug block">
+                        {CONTACT_INFO.address}
+                      </span>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div className="p-4 bg-card rounded-xl border border-border text-xs space-y-1">
+                    <span className="font-bold block leading-tight text-primary">
+                      Domiciliary Care &amp; Home Support
+                    </span>
+                    <span className="text-[11px] text-muted-foreground block leading-relaxed">
+                      Supporting adults primarily with mental health needs and learning disabilities across Oldham and Greater Manchester.
                     </span>
                   </div>
-                </div>
-              </div>
-
-              {/* CQC Link Badge */}
-              <div className="pt-2 border-t border-slate-200">
-                <a
-                  href={CONTACT_INFO.cqcUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 text-xs text-slate-800 hover:border-blue-400 transition-colors"
-                >
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <div>
-                      <span className="font-bold text-slate-900 block leading-tight">
-                        CQC Registered · Rating: Good
-                      </span>
-                      <span className="text-[10px] text-slate-500">
-                        Location ID: {CONTACT_INFO.cqcLocationId}
-                      </span>
-                    </div>
-                  </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-                </a>
-              </div>
+                </CardContent>
+              </Card>
             </div>
-          </div>
 
-          {/* Right Column: Clean Form (7 cols) */}
-          <div className="lg:col-span-7">
-            <div className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
-              <div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  Send an Enquiry or Referral
-                </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Our care coordinator will respond promptly to discuss support options.
-                </p>
-              </div>
+            {/* Right Column: Structured Enquiry Form Card (7 cols) */}
+            <div className="lg:col-span-7">
+              <Card className="p-6 gap-5">
+                <CardHeader>
+                  <CardTitle className="text-xl">
+                    Send an Enquiry or Referral
+                  </CardTitle>
+                  <CardDescription className="text-xs">
+                    Our care coordinator will respond promptly to discuss support options.
+                  </CardDescription>
+                </CardHeader>
 
-              {submitted ? (
-                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-center space-y-2">
-                  <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
-                  <h4 className="text-sm font-bold text-emerald-950">Thank you, {name}</h4>
-                  <p className="text-xs text-emerald-800">
-                    Your enquiry for <strong>{service}</strong> has been received. We will contact you at {phone} or {email} shortly.
-                  </p>
-                  <button
-                    onClick={() => {
-                      setSubmitted(false);
-                      setMessage('');
-                    }}
-                    className="text-xs font-semibold text-emerald-900 underline pt-1"
-                  >
-                    Send another enquiry
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-3 text-xs">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label className="block font-semibold text-slate-700 mb-0.5">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. David Williams"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block font-semibold text-slate-700 mb-0.5">
-                        I am contacting as: *
-                      </label>
-                      <select
-                        value={role}
-                        onChange={(e) => setRole(e.target.value)}
-                        className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-xs sm:text-sm bg-white"
+                <CardContent>
+                  {submitted ? (
+                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center space-y-2.5">
+                      <CheckCircle2 className="w-8 h-8 text-emerald-700 mx-auto" />
+                      <h4 className="font-display text-base font-semibold text-emerald-950">
+                        Thank you, {name}
+                      </h4>
+                      <p className="text-xs text-emerald-800">
+                        Your enquiry for <strong>{service}</strong> has been received. We will contact you at {phone} or {email} shortly.
+                      </p>
+                      <Button
+                        type="button"
+                        variant="link"
+                        size="sm"
+                        onClick={() => {
+                          setSubmitted(false);
+                          setMessage('');
+                        }}
+                        className="text-emerald-900"
                       >
-                        <option value="Social Worker">Local Authority Social Worker</option>
-                        <option value="NHS CHC Lead">NHS Continuing Healthcare</option>
-                        <option value="Family Member">Family Member / Carer</option>
-                        <option value="Person We Could Support">Person Seeking Support</option>
-                        <option value="Healthcare Professional">Healthcare Professional</option>
-                      </select>
+                        Send another enquiry
+                      </Button>
                     </div>
-                  </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                      {formError && (
+                        <div
+                          role="alert"
+                          className="rounded-lg border border-destructive/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-destructive"
+                        >
+                          {formError}
+                        </div>
+                      )}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <Label htmlFor="contact-name">Full Name *</Label>
+                          <Input
+                            id="contact-name"
+                            type="text"
+                            required
+                            placeholder="e.g. David Williams"
+                            value={name}
+                            onChange={(e) => {
+                              setName(e.target.value);
+                              if (formError) setFormError(null);
+                            }}
+                          />
+                        </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label className="block font-semibold text-slate-700 mb-0.5">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="e.g. name@example.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-xs sm:text-sm"
-                      />
-                    </div>
+                        <div className="space-y-1.5">
+                          <Label htmlFor="contact-role">I am contacting as *</Label>
+                          <Select value={role} onValueChange={setRole}>
+                            <SelectTrigger id="contact-role">
+                              <SelectValue placeholder="Select your role" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="Social Worker">Local Authority Social Worker</SelectItem>
+                              <SelectItem value="NHS CHC Lead">NHS Continuing Healthcare</SelectItem>
+                              <SelectItem value="Family Member">Family Member / Carer</SelectItem>
+                              <SelectItem value="Person We Could Support">Person Seeking Support</SelectItem>
+                              <SelectItem value="Healthcare Professional">Healthcare Professional</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
 
-                    <div>
-                      <label className="block font-semibold text-slate-700 mb-0.5">
-                        Phone Number *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="e.g. 07738 549752"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-xs sm:text-sm"
-                      />
-                    </div>
-                  </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <Label htmlFor="contact-email">Email Address *</Label>
+                          <Input
+                            id="contact-email"
+                            type="email"
+                            required
+                            placeholder="e.g. name@example.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                          />
+                        </div>
 
-                  <div>
-                    <label className="block font-semibold text-slate-700 mb-0.5">
-                      Required Support Service
-                    </label>
-                    <select
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-xs sm:text-sm bg-white"
-                    >
-                      <option value="Supported Living">Supported Living</option>
-                      <option value="Personal Care">Personal Care</option>
-                      <option value="Community Support">Community Support</option>
-                      <option value="Specialist Support">Specialist Support</option>
-                      <option value="Care Planning">Care Planning</option>
-                    </select>
-                  </div>
+                        <div className="space-y-1.5">
+                          <Label htmlFor="contact-phone">Phone Number *</Label>
+                          <Input
+                            id="contact-phone"
+                            type="tel"
+                            required
+                            placeholder="e.g. 07738 549752"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                          />
+                        </div>
+                      </div>
 
-                  <div>
-                    <label className="block font-semibold text-slate-700 mb-0.5">
-                      Brief Message or Referral Notes
-                    </label>
-                    <textarea
-                      rows={2}
-                      placeholder="Share any key goals, support hours, or communication preferences..."
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-xs sm:text-sm"
-                    />
-                  </div>
+                      <div className="space-y-1.5">
+                        <Label htmlFor="contact-service">Required Support Service</Label>
+                        <Select value={service} onValueChange={setService}>
+                          <SelectTrigger id="contact-service">
+                            <SelectValue placeholder="Choose support service" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="Living in Your Own Home">Living in Your Own Home</SelectItem>
+                            <SelectItem value="Supported Living">Supported Living</SelectItem>
+                            <SelectItem value="Personal Care">Personal Care</SelectItem>
+                            <SelectItem value="Community Support">Community Support</SelectItem>
+                            <SelectItem value="Mental Health & Specialist Care">Mental Health &amp; Specialist Care</SelectItem>
+                            <SelectItem value="Care Planning">Care Planning</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
 
-                  <button
-                    type="submit"
-                    className="w-full py-2.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#0A3679] hover:bg-[#082a5e] rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Submit Enquiry</span>
-                  </button>
-                </form>
-              )}
+                      <div className="space-y-1.5">
+                        <Label htmlFor="contact-message">Brief Message or Referral Notes</Label>
+                        <Textarea
+                          id="contact-message"
+                          rows={3}
+                          placeholder="Share any key goals, support hours, or communication preferences..."
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                        />
+                      </div>
+
+                      <Button type="submit" className="w-full">
+                        <Send className="w-4 h-4" />
+                        <span>Submit Enquiry</span>
+                      </Button>
+                    </form>
+                  )}
+                </CardContent>
+              </Card>
             </div>
           </div>
 
         </div>
-
-      </div>
-    </section>
+      </section>
+      <OurPartnersSection easyRead={easyRead} variant="cream" />
+    </>
   );
 };

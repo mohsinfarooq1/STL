@@ -1,5 +1,25 @@
 import React, { useState } from 'react';
-import { X, Send, CheckCircle2, HeartHandshake, Shield } from 'lucide-react';
+import { Send, CheckCircle2, HeartHandshake, Shield } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/src/components/ui/dialog';
+import { Button } from '@/src/components/ui/button';
+import { Input } from '@/src/components/ui/input';
+import { Label } from '@/src/components/ui/label';
+import { Textarea } from '@/src/components/ui/textarea';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/src/components/ui/select';
+import { Separator } from '@/src/components/ui/separator';
 
 interface ReferralModalProps {
   isOpen: boolean;
@@ -19,6 +39,7 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
   const [service, setService] = useState(preselectedService);
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   React.useEffect(() => {
     if (preselectedService) {
@@ -26,181 +47,170 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
     }
   }, [preselectedService]);
 
-  if (!isOpen) return null;
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !email || !phone) return;
+    if (!name.trim()) {
+      setFormError('Please enter your full name.');
+      return;
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setFormError('Please provide a valid email address so we can respond.');
+      return;
+    }
+    if (!phone.trim() || phone.trim().replace(/\D/g, '').length < 9) {
+      setFormError('Please enter a valid telephone number (at least 9 digits).');
+      return;
+    }
+    setFormError(null);
     setSubmitted(true);
   };
 
   const handleClose = () => {
     setSubmitted(false);
+    setFormError(null);
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 space-y-5">
-        
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
+    <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
+      <DialogContent className="p-6 sm:p-8 gap-5">
+        <DialogHeader>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0A3679] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-secondary border border-border text-primary flex items-center justify-center shrink-0">
               <HeartHandshake className="w-5 h-5" />
             </div>
-            <div>
-              <span className="text-xs font-bold text-[#0A3679] uppercase tracking-wider">
-                Support to Lead Referral
-              </span>
-              <h3 className="text-xl font-bold text-slate-900">
-                Make a Care Referral
-              </h3>
-            </div>
+            <DialogTitle>Make a Care Referral</DialogTitle>
           </div>
+          <DialogDescription className="pt-1">
+            Submit a care enquiry for Supported Living, Domiciliary Care, or Personal Care in Oldham &amp; Greater Manchester.
+          </DialogDescription>
+        </DialogHeader>
 
-          <button
-            onClick={handleClose}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
-            aria-label="Close referral dialog"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+        <Separator />
 
         {submitted ? (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-8 text-center space-y-3">
-            <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-            <h4 className="text-lg font-bold text-emerald-950">Referral Received</h4>
-            <p className="text-sm text-emerald-800 leading-relaxed">
+          <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-6 text-center space-y-3">
+            <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto" />
+            <h4 className="font-display text-xl font-semibold text-emerald-950">Referral Received</h4>
+            <p className="text-sm text-emerald-900 leading-relaxed">
               Thank you, <strong>{name}</strong>. Our registered care manager will review the referral for <strong>{service}</strong> and connect with you within 24 hours.
             </p>
-            <button
-              onClick={handleClose}
-              className="mt-2 px-5 py-2.5 text-xs font-bold text-white bg-[#0A3679] rounded-lg shadow-sm"
-            >
+            <Button type="button" onClick={handleClose} className="mt-2">
               Close Window
-            </button>
+            </Button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-            <div className="bg-blue-50/70 p-3 rounded-lg border border-blue-100 flex items-center gap-2 text-blue-900">
-              <Shield className="w-4 h-4 text-[#0A3679] shrink-0" />
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            {formError && (
+              <div
+                role="alert"
+                className="rounded-lg border border-destructive/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-destructive"
+              >
+                {formError}
+              </div>
+            )}
+            <div className="bg-secondary p-3.5 rounded-lg border border-border flex items-center gap-2.5 text-xs text-foreground">
+              <Shield className="w-4 h-4 text-primary shrink-0" />
               <span>We accept referrals from Social Workers, NHS Continuing Healthcare, and Families.</span>
             </div>
 
-            <div>
-              <label className="block font-semibold text-slate-700 mb-1">
-                Your Full Name *
-              </label>
-              <input
+            <div className="space-y-1.5">
+              <Label htmlFor="referral-name">Your Full Name *</Label>
+              <Input
+                id="referral-name"
                 type="text"
                 required
                 placeholder="e.g. David Williams"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-sm"
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">
-                  Email Address *
-                </label>
-                <input
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="referral-email">Email Address *</Label>
+                <Input
+                  id="referral-email"
                   type="email"
                   required
                   placeholder="e.g. david@council.gov.uk"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-sm"
                 />
               </div>
 
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">
-                  Telephone *
-                </label>
-                <input
+              <div className="space-y-1.5">
+                <Label htmlFor="referral-phone">Telephone *</Label>
+                <Input
+                  id="referral-phone"
                   type="tel"
                   required
                   placeholder="e.g. 07738 549752"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-sm"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">
-                  Referrer Role
-                </label>
-                <select
-                  value={referralType}
-                  onChange={(e) => setReferralType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-sm bg-white"
-                >
-                  <option value="Social Worker">Local Authority Social Worker</option>
-                  <option value="NHS Continuing Healthcare">NHS Continuing Healthcare</option>
-                  <option value="Family Member / Guardian">Family Member / Guardian</option>
-                  <option value="Person We Could Support">Person We Could Support (Self-Referral)</option>
-                </select>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="referral-role">Referrer Role</Label>
+                <Select value={referralType} onValueChange={setReferralType}>
+                  <SelectTrigger id="referral-role">
+                    <SelectValue placeholder="Select role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Social Worker">Local Authority Social Worker</SelectItem>
+                    <SelectItem value="NHS Continuing Healthcare">NHS Continuing Healthcare</SelectItem>
+                    <SelectItem value="Family Member / Guardian">Family Member / Guardian</SelectItem>
+                    <SelectItem value="Person We Could Support">Person We Could Support (Self-Referral)</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">
-                  Service Package
-                </label>
-                <select
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-sm bg-white"
-                >
-                  <option value="Supported Living">Supported Living</option>
-                  <option value="Personal Care">Personal Care</option>
-                  <option value="Community Support & Inclusion">Community Support & Inclusion</option>
-                  <option value="Specialist Clinical & Complex Support">Specialist Clinical Support</option>
-                  <option value="Care Assessment & Planning">Care Assessment</option>
-                </select>
+              <div className="space-y-1.5">
+                <Label htmlFor="referral-service">Service Package</Label>
+                <Select value={service} onValueChange={setService}>
+                  <SelectTrigger id="referral-service">
+                    <SelectValue placeholder="Select service" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Supported Living">Supported Living</SelectItem>
+                    <SelectItem value="Living in Your Own Home">Living in Your Own Home</SelectItem>
+                    <SelectItem value="Personal Care">Personal Care</SelectItem>
+                    <SelectItem value="Community Support & Inclusion">Community Support &amp; Inclusion</SelectItem>
+                    <SelectItem value="Specialist Clinical & Complex Support">Specialist Clinical Support</SelectItem>
+                    <SelectItem value="Care Assessment & Planning">Care Assessment</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
-            <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+            <div className="space-y-1.5">
+              <Label htmlFor="referral-notes">
                 Summary of Support Needs / Location in Oldham or Greater Manchester
-              </label>
-              <textarea
+              </Label>
+              <Textarea
+                id="referral-notes"
                 rows={3}
                 placeholder="Briefly describe the individual's needs, support hours, language preferences, or mobility requirements..."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3679] text-sm"
               />
             </div>
 
-            <div className="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={handleClose}
-                className="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
-              >
+            <DialogFooter>
+              <Button type="button" variant="ghost" onClick={handleClose}>
                 Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-5 py-2.5 text-sm font-bold text-white bg-[#0A3679] hover:bg-[#082a5e] rounded-lg shadow-sm flex items-center gap-2 cursor-pointer"
-              >
+              </Button>
+              <Button type="submit">
                 <Send className="w-4 h-4" />
                 <span>Submit Referral</span>
-              </button>
-            </div>
+              </Button>
+            </DialogFooter>
           </form>
         )}
-
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

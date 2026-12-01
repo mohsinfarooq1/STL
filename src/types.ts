@@ -7,15 +7,18 @@ export interface CaseStudy {
   heroImage: string;
   problem: {
     summary: string;
+    shortSummary?: string;
     details: string[];
   };
   solution: {
     summary: string;
+    shortSummary?: string;
     details: string[];
     multidisciplinaryTeam: string[];
   };
   results: {
     summary: string;
+    shortSummary?: string;
     keyOutcomes: string[];
     quote?: {
       text: string;

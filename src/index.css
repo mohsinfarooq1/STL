@@ -1,1 +1,228 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
+
+  @keyframes scroll {
+    to {
+      transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+}
+
+:root {
+  --radius: 0.75rem;
+  --canvas: #FBF9F5;
+  --surface: #FFFFFF;
+  --surface-tinted: #F4EFE6;
+  --ink: #161E2E;
+  --ink-muted: #475266;
+  --cobalt: #0A3679;
+  --cobalt-deep: #061A3A;
+  --marigold: #D97706;
+  --marigold-soft: #FEF3C7;
+  --hairline: rgba(22, 30, 46, 0.11);
+
+  --background: #FBF9F5;
+  --foreground: #161E2E;
+  --card: #FFFFFF;
+  --card-foreground: #161E2E;
+  --popover: #FFFFFF;
+  --popover-foreground: #161E2E;
+  --primary: #0A3679;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F4EFE6;
+  --secondary-foreground: #161E2E;
+  --muted: #F4EFE6;
+  --muted-foreground: #475266;
+  --accent: #FEF3C7;
+  --accent-foreground: #161E2E;
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(22, 30, 46, 0.12);
+  --input: rgba(22, 30, 46, 0.18);
+  --ring: #0A3679;
+}
+
+.high-contrast {
+  --background: #FFFFFF;
+  --foreground: #061A3A;
+  --card: #FFFFFF;
+  --card-foreground: #061A3A;
+  --secondary: #EFECE6;
+  --secondary-foreground: #061A3A;
+  --muted: #EFECE6;
+  --muted-foreground: #1E293B;
+  --border: rgba(6, 26, 58, 0.36);
+  --input: rgba(6, 26, 58, 0.58);
+  --hairline: rgba(6, 26, 58, 0.36);
+  --primary: #061A3A;
+  --ring: #061A3A;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    caret-color: var(--primary);
+    scrollbar-color: rgba(10, 54, 121, 0.28) var(--surface-tinted);
+    scrollbar-width: thin;
+  }
+
+  ::selection {
+    background-color: #FEF3C7;
+    color: #061A3A;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Layered warm architectural linen canvas */
+.bg-editorial-linen {
+  background-color: var(--canvas);
+  background-image: linear-gradient(180deg, #FBF9F5 0%, #F4EFE6 100%);
+}
+
+/* Deep royal cobalt surface with warm ambient depth */
+.bg-cobalt-blueprint {
+  background-color: var(--cobalt-deep);
+  background-image:
+    radial-gradient(circle at 86% 16%, rgba(245, 158, 11, 0.16), transparent 44%),
+    radial-gradient(circle at 14% 84%, rgba(23, 75, 153, 0.22), transparent 50%),
+    linear-gradient(135deg, #061A3A 0%, #0A3679 58%, #174B99 100%);
+}
+
+/* Subtle architectural tonal backdrop for showcase white surfaces */
+.bg-paper-ruled {
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(10, 54, 121, 0.04) 0%, transparent 65%),
+    linear-gradient(180deg, #FFFFFF 0%, #FBF9F5 100%);
+}
+
+@layer components {
+  /* Claymorphic frosted card aligned with Support to Lead Warm Linen & Paper surface palette */
+  .stl-clay-card {
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(22, 30, 46, 0.1);
+    border-radius: 26px;
+    box-shadow:
+      24px 24px 56px 0px rgba(28, 25, 23, 0.08),
+      inset -8px -8px 16px 0px rgba(28, 25, 23, 0.06),
+      inset 0px 11px 28px 0px rgb(255, 255, 255);
+    transition:
+      box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .stl-clay-card:hover {
+    box-shadow:
+      28px 28px 64px 0px rgba(28, 25, 23, 0.14),
+      inset -8px -8px 16px 0px rgba(28, 25, 23, 0.09),
+      inset 0px 11px 28px 0px rgb(255, 255, 255);
+  }
+
+  .stl-clay-card:active:not(:has(input:active, textarea:active, select:active, button:active, a:active)) {
+    transform: scale(0.985);
+    border-color: var(--primary);
+  }
+
+  .high-contrast .stl-clay-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stl-clay-card:active:not(:has(input:active, textarea:active, select:active, button:active, a:active)) {
+      transform: none;
+    }
+  }
+}
+
+/* Orchestrated initial page-load stagger animations (compositor-only) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger-1 {
+  animation: heroRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-stagger-2 {
+  animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.09s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stagger-1,
+  .hero-stagger-2 {
+    animation: none;
+  }
+}
+
+/* Hide scrollbar for horizontal thumbnail/photo strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
