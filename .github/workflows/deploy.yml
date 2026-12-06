@@ -2,7 +2,7 @@ name: Deploy Support to Lead to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
@@ -24,16 +24,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build static site
         run: npm run build
 
-      - name: Add SPA fallback for GitHub Pages
-        run: cp dist/index.html dist/404.html
+      - name: Add SPA fallback and preserve CNAME
+        run: |
+          cp dist/index.html dist/404.html
+          if [ -f CNAME ] && [ ! -f dist/CNAME ]; then cp CNAME dist/CNAME; fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
