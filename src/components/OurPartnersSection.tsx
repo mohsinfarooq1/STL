@@ -3,43 +3,43 @@ import { LogoCloud, type Logo } from './ui/logo-cloud-3';
 
 const PARTNER_LOGOS: Logo[] = [
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.17.31_527416ee.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.17.31_527416ee.png',
     alt: 'Manchester People First',
   },
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.18.24_8cc07e8d.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.18.24_8cc07e8d.png',
     alt: 'Greater Manchester Autism Consortium',
   },
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.19.36_9183ee21.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.19.36_9183ee21.png',
     alt: 'Skills for Care',
   },
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.20.49_70fbbd7f.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.20.49_70fbbd7f.png',
     alt: 'Greater Manchester Integrated Care Partnership',
   },
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.21.06_a082633a.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.21.06_a082633a.png',
     alt: 'Dementia Toolkit - Living your life with hope',
   },
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.22.54_b858e381.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.22.54_b858e381.png',
     alt: 'ADASS - Directors of Adult Social Services',
   },
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.24.41_a1df76d0.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.24.41_a1df76d0.png',
     alt: 'Pathways Associates',
   },
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.24.45_aaa0e88e.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.24.45_aaa0e88e.png',
     alt: 'North West Training and Development Team (NWTDT)',
   },
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.25.42_f572218a.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.25.42_f572218a.png',
     alt: "Oliver's Campaign",
   },
   {
-    src: '/assets/aistudio/S_2026-11-17_at_14.27.49_e3c549cb.png',
+    src: './assets/aistudio/S_2026-11-17_at_14.27.49_e3c549cb.png',
     alt: "Fatima Women's Association",
   },
 ];

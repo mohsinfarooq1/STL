@@ -20,28 +20,28 @@ export const EasyReadGuide: React.FC<EasyReadGuideProps> = ({ onOpenReferral }) 
       title: 'Friendly Staff Who Care',
       text: 'The same friendly carers come to help you every day so you always know who is visiting.',
       image: easyReadFriendlyCare,
-      fallback: '/assets/images/easy_read_friendly_care_1793108162969.jpg',
+      fallback: './assets/images/easy_read_friendly_care_1793108162969.jpg',
       alt: 'Illustration of care support worker helping a person'
     },
     {
       title: 'Safe and Happy at Home',
       text: 'We help you with cooking, keeping your home nice and clean, and living independently.',
       image: easyReadHappyHome,
-      fallback: '/assets/images/easy_read_happy_home_1793108162625.jpg',
+      fallback: './assets/images/easy_read_happy_home_1793108162625.jpg',
       alt: 'Illustration of happy person waving from home'
     },
     {
       title: 'Fun Activities & Swimming',
       text: 'Go swimming at the leisure centre, visit the shops, meet friends, and do hobbies you enjoy.',
       image: easyReadActivitiesFun,
-      fallback: '/assets/images/easy_read_activities_fun_1793108163820.jpg',
+      fallback: './assets/images/easy_read_activities_fun_1793108163820.jpg',
       alt: 'Illustration of swimming and fun community activities'
     },
     {
       title: 'We Listen to Your Voice',
       text: 'You make the choices. We listen to what you want and give you choices every day.',
       image: easyReadListeningVoice,
-      fallback: '/assets/images/easy_read_listening_voice_1793108163430.jpg',
+      fallback: './assets/images/easy_read_listening_voice_1793108163430.jpg',
       alt: 'Illustration of two people talking with speech bubble'
     }
   ];

@@ -21,97 +21,97 @@ const COMMUNITY_CARDS: CardStackItem[] = [
     id: 'photo-1',
     title: 'Living life, our way.',
     imageSrc: photoAutumnWalk,
-    fallbackSrc: '/assets/aistudio/573054367_1158876773102219_4777383685906432511_n_832a3afe.jpg',
+    fallbackSrc: './assets/aistudio/573054367_1158876773102219_4777383685906432511_n_832a3afe.jpg',
     focalPoint: '50% 25%'
   },
   {
     id: 'photo-2',
     title: 'Just a casual chat with the locals.',
     imageSrc: photoCountryPark,
-    fallbackSrc: '/assets/aistudio/574855208_1158878853102011_1537677935934964798_n_afca41c2.jpg',
+    fallbackSrc: './assets/aistudio/574855208_1158878853102011_1537677935934964798_n_afca41c2.jpg',
     focalPoint: '65% 35%'
   },
   {
     id: 'photo-3',
     title: 'pearly whites',
     imageSrc: photoPearlyWhites,
-    fallbackSrc: '/assets/aistudio/WhatsApp_Image_2026-08-25_at_14.22.13_5f6d7cf3.jpeg',
+    fallbackSrc: './assets/aistudio/WhatsApp_Image_2026-08-25_at_14.22.13_5f6d7cf3.jpeg',
     focalPoint: '50% 25%'
   },
   {
     id: 'photo-4',
     title: 'Too glam to give a damn',
     imageSrc: photoCelebrationStars,
-    fallbackSrc: '/assets/aistudio/IMG-20260905-WA0005_16bb88df.jpg',
+    fallbackSrc: './assets/aistudio/IMG-20260905-WA0005_16bb88df.jpg',
     focalPoint: '50% 25%'
   },
   {
     id: 'photo-5',
     title: 'Main character energy',
     imageSrc: photoCulturalCelebration,
-    fallbackSrc: '/assets/aistudio/WhatsApp_Image_2025-06-06_at_08.59.30_965bcd3f.jpeg',
+    fallbackSrc: './assets/aistudio/WhatsApp_Image_2025-06-06_at_08.59.30_965bcd3f.jpeg',
     focalPoint: '50% 25%'
   },
   {
     id: 'photo-6',
     title: 'Bingo boss in the building',
     imageSrc: photoAwardMilestone,
-    fallbackSrc: '/assets/aistudio/WhatsApp_Image_2025-10-24_at_15.40.12_7996dbd7.jpg',
+    fallbackSrc: './assets/aistudio/WhatsApp_Image_2025-10-24_at_15.40.12_7996dbd7.jpg',
     focalPoint: '50% 25%'
   },
   {
     id: 'photo-7',
     title: 'Another day, another VIP encounter',
     imageSrc: photoMainCivicEvent,
-    fallbackSrc: '/assets/aistudio/jkbn_9f0859fc.jpg',
+    fallbackSrc: './assets/aistudio/jkbn_9f0859fc.jpg',
     focalPoint: '50% 18%'
   },
   {
     id: 'photo-8',
     title: 'Style level: 100',
     imageSrc: photoIndependentLiving,
-    fallbackSrc: '/assets/aistudio/IMG-20260527-WA0009_0c3ced68.jpg',
+    fallbackSrc: './assets/aistudio/IMG-20260527-WA0009_0c3ced68.jpg',
     focalPoint: '50% 20%'
   },
   {
     id: 'photo-9',
     title: 'Summer festival magic',
     imageSrc: photoFestivalButterfly,
-    fallbackSrc: '/assets/aistudio/IMG-20260905-WA0003_2f8a6b49.jpg',
+    fallbackSrc: './assets/aistudio/IMG-20260905-WA0003_2f8a6b49.jpg',
     focalPoint: '50% 22%'
   },
   {
     id: 'photo-10',
     title: 'Proud moments on stage',
     imageSrc: photoValueEventStage,
-    fallbackSrc: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_14.11.40_52eca499.jpeg',
+    fallbackSrc: './assets/aistudio/WhatsApp_Image_2026-11-12_at_14.11.40_52eca499.jpeg',
     focalPoint: '50% 25%'
   },
   {
     id: 'photo-11',
     title: 'Smiles and friendship at home',
     imageSrc: photoValueThreeFriendsHome,
-    fallbackSrc: '/assets/aistudio/WhatsApp_Image_2026-10-28_at_11.05.14__1__09a95f2c.jpeg',
+    fallbackSrc: './assets/aistudio/WhatsApp_Image_2026-10-28_at_11.05.14__1__09a95f2c.jpeg',
     focalPoint: '50% 25%'
   },
   {
     id: 'photo-12',
     title: 'Coffee catch-ups out in town',
     imageSrc: photoValueCafeIndependence,
-    fallbackSrc: '/assets/aistudio/WhatsApp_Image_2026-10-28_at_18.04.06_b8d4ab23.jpeg',
+    fallbackSrc: './assets/aistudio/WhatsApp_Image_2026-10-28_at_18.04.06_b8d4ab23.jpeg',
     focalPoint: '50% 25%'
   },
   {
     id: 'photo-13',
     title: 'Sunlit afternoon park joy',
     imageSrc: photoValueParkBubbles,
-    fallbackSrc: '/assets/aistudio/WhatsApp_Image_2026-10-19_at_13.37.43__1__b3692906.jpeg',
+    fallbackSrc: './assets/aistudio/WhatsApp_Image_2026-10-19_at_13.37.43__1__b3692906.jpeg',
     focalPoint: '50% 25%'
   },
   {
     id: 'photo-14',
     title: 'Double thumbs up for good food and good times',
-    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_14.07.46_37755dd6.jpeg',
+    imageSrc: './assets/aistudio/WhatsApp_Image_2026-11-12_at_14.07.46_37755dd6.jpeg',
     focalPoint: '50% 28%'
   }
 ];

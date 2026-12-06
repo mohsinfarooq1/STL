@@ -91,7 +91,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreServices,
                   className="w-full h-56 object-cover"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    e.currentTarget.src = '/assets/images/easy_read_happy_home_1793108162625.jpg';
+                    e.currentTarget.src = './assets/images/easy_read_happy_home_1793108162625.jpg';
                   }}
                 />
               </div>

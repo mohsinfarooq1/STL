@@ -70,7 +70,7 @@ export const SUPPORT_TO_LEAD_VALUES: ValueItem[] = [
       'Support is planned around your wishes'
     ],
     image: photoValueEventStage,
-    fallbackImage: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_14.11.40_52eca499.jpeg',
+    fallbackImage: './assets/aistudio/WhatsApp_Image_2026-11-12_at_14.11.40_52eca499.jpeg',
     imageAlt: 'Celebrating achievements on stage with dedicated support workers',
     icon: Heart,
     iconColor: 'text-rose-600',
@@ -99,7 +99,7 @@ export const SUPPORT_TO_LEAD_VALUES: ValueItem[] = [
       'Celebrating parties, milestones, and happy days together'
     ],
     image: photoValueThreeFriendsHome,
-    fallbackImage: '/assets/aistudio/WhatsApp_Image_2026-10-28_at_11.05.14__1__09a95f2c.jpeg',
+    fallbackImage: './assets/aistudio/WhatsApp_Image_2026-10-28_at_11.05.14__1__09a95f2c.jpeg',
     imageAlt: 'Friends smiling together at home in celebration attire',
     icon: Sparkles,
     iconColor: 'text-amber-600',
@@ -128,7 +128,7 @@ export const SUPPORT_TO_LEAD_VALUES: ValueItem[] = [
       'Our managers are always friendly and happy to speak to you'
     ],
     image: photoValueCafeIndependence,
-    fallbackImage: '/assets/aistudio/WhatsApp_Image_2026-10-28_at_18.04.06_b8d4ab23.jpeg',
+    fallbackImage: './assets/aistudio/WhatsApp_Image_2026-10-28_at_18.04.06_b8d4ab23.jpeg',
     imageAlt: 'Young man smiling at cafe table enjoying independence',
     icon: MessageSquareText,
     iconColor: 'text-emerald-600',
@@ -157,7 +157,7 @@ export const SUPPORT_TO_LEAD_VALUES: ValueItem[] = [
       'Creative outings planned around your favourite hobbies'
     ],
     image: photoValueParkBubbles,
-    fallbackImage: '/assets/aistudio/WhatsApp_Image_2026-10-19_at_13.37.43__1__b3692906.jpeg',
+    fallbackImage: './assets/aistudio/WhatsApp_Image_2026-10-19_at_13.37.43__1__b3692906.jpeg',
     imageAlt: 'Smiling individual playing with soap bubbles in the park',
     icon: Palette,
     iconColor: 'text-violet-600',
@@ -186,7 +186,7 @@ export const SUPPORT_TO_LEAD_VALUES: ValueItem[] = [
       'We help you become more independent step-by-step'
     ],
     image: photoCelebrationStars,
-    fallbackImage: '/assets/aistudio/IMG-20260905-WA0005_16bb88df.jpg',
+    fallbackImage: './assets/aistudio/IMG-20260905-WA0005_16bb88df.jpg',
     imageAlt: 'Celebrating achievements with gold stars and certificates',
     icon: Compass,
     iconColor: 'text-blue-600',
@@ -215,7 +215,7 @@ export const SUPPORT_TO_LEAD_VALUES: ValueItem[] = [
       'We make sure doctors and councils listen to what you want'
     ],
     image: photoMainCivicEvent,
-    fallbackImage: '/assets/aistudio/jkbn_9f0859fc.jpg',
+    fallbackImage: './assets/aistudio/jkbn_9f0859fc.jpg',
     imageAlt: 'Empowered individual with local leaders at community event',
     icon: Users,
     iconColor: 'text-teal-600',

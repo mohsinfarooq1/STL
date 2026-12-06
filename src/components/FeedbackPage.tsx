@@ -83,7 +83,7 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({ easyRead }) => {
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    e.currentTarget.src = '/assets/images/easy_read_listening_voice_1793108163430.jpg';
+                    e.currentTarget.src = './assets/images/easy_read_listening_voice_1793108163430.jpg';
                   }}
                 />
               </div>

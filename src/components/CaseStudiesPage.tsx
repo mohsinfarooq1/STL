@@ -61,7 +61,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    e.currentTarget.src = '/assets/images/easy_read_activities_fun_1793108163820.jpg';
+                    e.currentTarget.src = './assets/images/easy_read_activities_fun_1793108163820.jpg';
                   }}
                 />
               </div>
@@ -126,7 +126,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                     referrerPolicy="no-referrer"
                     onError={(e) => {
                       const target = e.currentTarget;
-                      target.src = '/assets/images/hero_care_support_1793106360617.jpg';
+                      target.src = './assets/images/hero_care_support_1793106360617.jpg';
                     }}
                   />
                 </div>
