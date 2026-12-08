@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle2, Copy, Check } from 'lucide-react';
 import { CONTACT_INFO } from '../data/careData';
 import { OurPartnersSection } from './OurPartnersSection';
+import {
+  buildMailtoFallback,
+  submitSiteForm,
+  type FormSubmissionPayload,
+  type FormSubmissionResult,
+} from '../lib/formSubmission';
 import {
   Card,
   CardContent,
@@ -34,8 +40,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService =
   const [role, setRole] = useState('Family Member');
   const [service, setService] = useState(initialService || 'Living in Your Own Home');
   const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionResult, setSubmissionResult] = useState<FormSubmissionResult | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   React.useEffect(() => {
     if (initialService) {
@@ -43,7 +52,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService =
     }
   }, [initialService]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
@@ -62,8 +71,48 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService =
       return;
     }
 
+    const payload: FormSubmissionPayload = {
+      subject: `Care Enquiry / Referral: ${service} – ${trimmedName}`,
+      senderName: trimmedName,
+      senderEmail: trimmedEmail,
+      fields: [
+        { label: 'Form Type', value: 'Website Enquiry / Referral' },
+        { label: 'Full Name', value: trimmedName },
+        { label: 'Contacting As', value: role },
+        { label: 'Email Address', value: trimmedEmail },
+        { label: 'Phone Number', value: trimmedPhone },
+        { label: 'Required Support Service', value: service },
+        { label: 'Message / Referral Notes', value: message.trim() || 'Not provided' },
+      ],
+    };
+
     setFormError(null);
-    setSubmitted(true);
+    setFallbackMailto(null);
+    setIsSubmitting(true);
+
+    try {
+      const result = await submitSiteForm(payload);
+      setSubmissionResult(result);
+    } catch {
+      const { mailtoUrl } = buildMailtoFallback(payload);
+      setFallbackMailto(mailtoUrl);
+      setFormError(
+        `We could not send your enquiry automatically right now. Please click "Email ${CONTACT_INFO.email}" below or call ${CONTACT_INFO.mobileFormatted}.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleCopyDetails = async () => {
+    if (!submissionResult) return;
+    try {
+      await navigator.clipboard.writeText(submissionResult.plainTextSummary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Ignore clipboard failures on restricted browsers
+    }
   };
 
   return (
@@ -167,22 +216,49 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService =
                 </CardHeader>
 
                 <CardContent>
-                  {submitted ? (
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center space-y-2.5">
-                      <CheckCircle2 className="w-8 h-8 text-emerald-700 mx-auto" />
-                      <h4 className="font-display text-base font-semibold text-emerald-950">
-                        Thank you, {name}
-                      </h4>
-                      <p className="text-xs text-emerald-800">
-                        Your enquiry for <strong>{service}</strong> has been received. We will contact you at {phone} or {email} shortly.
-                      </p>
+                  {submissionResult ? (
+                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center space-y-3">
+                      {submissionResult.mode === 'direct' ? (
+                        <>
+                          <CheckCircle2 className="w-8 h-8 text-emerald-700 mx-auto" />
+                          <h4 className="font-display text-base font-semibold text-emerald-950">
+                            Thank you, {name}
+                          </h4>
+                          <p className="text-xs text-emerald-800">
+                            Your enquiry for <strong>{service}</strong> has been sent to <strong>{CONTACT_INFO.email}</strong>. We will contact you at {phone} or {email} shortly.
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <Mail className="w-8 h-8 text-primary mx-auto" />
+                          <h4 className="font-display text-base font-semibold text-foreground">
+                            Send Your Enquiry Email
+                          </h4>
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            Your enquiry for <strong>{service}</strong> has been prepared for <strong>{CONTACT_INFO.email}</strong>. Click send in your email app to deliver it, or copy the details below.
+                          </p>
+                          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                            <Button asChild size="sm">
+                              <a href={submissionResult.mailtoUrl}>
+                                <Mail className="w-4 h-4" />
+                                <span>Open Email App</span>
+                              </a>
+                            </Button>
+                            <Button type="button" variant="outline" size="sm" onClick={handleCopyDetails}>
+                              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                              <span>{copied ? 'Details Copied' : 'Copy Details'}</span>
+                            </Button>
+                          </div>
+                        </>
+                      )}
                       <Button
                         type="button"
                         variant="link"
                         size="sm"
                         onClick={() => {
-                          setSubmitted(false);
+                          setSubmissionResult(null);
                           setMessage('');
+                          setCopied(false);
                         }}
                         className="text-emerald-900"
                       >
@@ -194,9 +270,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService =
                       {formError && (
                         <div
                           role="alert"
-                          className="rounded-lg border border-destructive/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-destructive"
+                          className="rounded-lg border border-destructive/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-destructive space-y-2"
                         >
-                          {formError}
+                          <p>{formError}</p>
+                          {fallbackMailto && (
+                            <Button asChild size="sm" variant="outline" className="bg-white text-foreground">
+                              <a href={fallbackMailto}>
+                                <Mail className="w-3.5 h-3.5" />
+                                <span>Email {CONTACT_INFO.email}</span>
+                              </a>
+                            </Button>
+                          )}
                         </div>
                       )}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -286,9 +370,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService =
                         />
                       </div>
 
-                      <Button type="submit" className="w-full">
+                      <Button type="submit" disabled={isSubmitting} className="w-full">
                         <Send className="w-4 h-4" />
-                        <span>Submit Enquiry</span>
+                        <span>{isSubmitting ? 'Sending Enquiry...' : 'Submit Enquiry'}</span>
                       </Button>
                     </form>
                   )}

@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, HeartHandshake, Shield } from 'lucide-react';
+import { Send, CheckCircle2, HeartHandshake, Shield, Mail, Copy, Check } from 'lucide-react';
+import { CONTACT_INFO } from '../data/careData';
+import {
+  buildMailtoFallback,
+  submitSiteForm,
+  type FormSubmissionPayload,
+  type FormSubmissionResult,
+} from '../lib/formSubmission';
 import {
   Dialog,
   DialogContent,
@@ -38,8 +45,11 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
   const [referralType, setReferralType] = useState('Social Worker');
   const [service, setService] = useState(preselectedService);
   const [notes, setNotes] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionResult, setSubmissionResult] = useState<FormSubmissionResult | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   React.useEffect(() => {
     if (preselectedService) {
@@ -47,7 +57,22 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
     }
   }, [preselectedService]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const buildPayload = (): FormSubmissionPayload => ({
+    subject: `Care Referral: ${service} – ${name.trim()}`,
+    senderName: name.trim(),
+    senderEmail: email.trim(),
+    fields: [
+      { label: 'Form Type', value: 'Care Referral' },
+      { label: 'Full Name', value: name.trim() },
+      { label: 'Email Address', value: email.trim() },
+      { label: 'Telephone', value: phone.trim() },
+      { label: 'Referrer Role', value: referralType },
+      { label: 'Service Package', value: service },
+      { label: 'Support Needs & Location', value: notes.trim() || 'Not provided' },
+    ],
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
       setFormError('Please enter your full name.');
@@ -61,13 +86,42 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
       setFormError('Please enter a valid telephone number (at least 9 digits).');
       return;
     }
+
+    const payload = buildPayload();
     setFormError(null);
-    setSubmitted(true);
+    setFallbackMailto(null);
+    setIsSubmitting(true);
+
+    try {
+      const result = await submitSiteForm(payload);
+      setSubmissionResult(result);
+    } catch {
+      const { mailtoUrl } = buildMailtoFallback(payload);
+      setFallbackMailto(mailtoUrl);
+      setFormError(
+        `We could not send your referral automatically right now. Please click "Email ${CONTACT_INFO.email}" below or call ${CONTACT_INFO.mobileFormatted}.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleCopyDetails = async () => {
+    if (!submissionResult) return;
+    try {
+      await navigator.clipboard.writeText(submissionResult.plainTextSummary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Ignore clipboard failures on restricted browsers
+    }
   };
 
   const handleClose = () => {
-    setSubmitted(false);
+    setSubmissionResult(null);
     setFormError(null);
+    setFallbackMailto(null);
+    setCopied(false);
     onClose();
   };
 
@@ -88,14 +142,40 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
 
         <Separator />
 
-        {submitted ? (
+        {submissionResult ? (
           <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-6 text-center space-y-3">
-            <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto" />
-            <h4 className="font-display text-xl font-semibold text-emerald-950">Referral Received</h4>
-            <p className="text-sm text-emerald-900 leading-relaxed">
-              Thank you, <strong>{name}</strong>. Our registered care manager will review the referral for <strong>{service}</strong> and connect with you within 24 hours.
-            </p>
-            <Button type="button" onClick={handleClose} className="mt-2">
+            {submissionResult.mode === 'direct' ? (
+              <>
+                <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto" />
+                <h4 className="font-display text-xl font-semibold text-emerald-950">Referral Sent</h4>
+                <p className="text-sm text-emerald-900 leading-relaxed">
+                  Thank you, <strong>{name}</strong>. Your referral for <strong>{service}</strong> has been sent to <strong>{CONTACT_INFO.email}</strong>. Our management team will review it and connect with you within 24 hours.
+                </p>
+              </>
+            ) : (
+              <>
+                <Mail className="w-12 h-12 text-primary mx-auto" />
+                <h4 className="font-display text-xl font-semibold text-foreground">
+                  Send Your Referral Email
+                </h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Your referral for <strong>{service}</strong> has been prepared for <strong>{CONTACT_INFO.email}</strong>. Click send in your email app to deliver it, or copy the details below to paste into webmail.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <Button asChild size="sm">
+                    <a href={submissionResult.mailtoUrl}>
+                      <Mail className="w-4 h-4" />
+                      <span>Open Email App</span>
+                    </a>
+                  </Button>
+                  <Button type="button" variant="outline" size="sm" onClick={handleCopyDetails}>
+                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    <span>{copied ? 'Details Copied' : 'Copy Details'}</span>
+                  </Button>
+                </div>
+              </>
+            )}
+            <Button type="button" variant="ghost" onClick={handleClose} className="mt-2">
               Close Window
             </Button>
           </div>
@@ -104,9 +184,17 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
             {formError && (
               <div
                 role="alert"
-                className="rounded-lg border border-destructive/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-destructive"
+                className="rounded-lg border border-destructive/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-destructive space-y-2"
               >
-                {formError}
+                <p>{formError}</p>
+                {fallbackMailto && (
+                  <Button asChild size="sm" variant="outline" className="bg-white text-foreground">
+                    <a href={fallbackMailto}>
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Email {CONTACT_INFO.email}</span>
+                    </a>
+                  </Button>
+                )}
               </div>
             )}
             <div className="bg-secondary p-3.5 rounded-lg border border-border flex items-center gap-2.5 text-xs text-foreground">
@@ -203,9 +291,9 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
               <Button type="button" variant="ghost" onClick={handleClose}>
                 Cancel
               </Button>
-              <Button type="submit">
+              <Button type="submit" disabled={isSubmitting}>
                 <Send className="w-4 h-4" />
-                <span>Submit Referral</span>
+                <span>{isSubmitting ? 'Sending Referral...' : 'Submit Referral'}</span>
               </Button>
             </DialogFooter>
           </form>

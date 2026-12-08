@@ -30,6 +30,8 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Build static site
+        env:
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY || vars.VITE_WEB3FORMS_ACCESS_KEY }}
         run: npm run build
 
       - name: Add SPA fallback and preserve CNAME

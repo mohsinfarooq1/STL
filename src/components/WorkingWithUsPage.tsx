@@ -11,10 +11,18 @@ import {
   Users,
   Award,
   MapPin,
-  Check
+  Check,
+  Mail,
+  Copy
 } from 'lucide-react';
 import { CONTACT_INFO } from '../data/careData';
 import { OurPartnersSection } from './OurPartnersSection';
+import {
+  buildMailtoFallback,
+  submitSiteForm,
+  type FormSubmissionPayload,
+  type FormSubmissionResult,
+} from '../lib/formSubmission';
 import {
   Card,
   CardContent,
@@ -61,9 +69,11 @@ export const WorkingWithUsPage: React.FC<WorkingWithUsPageProps> = ({ easyRead }
     canDrive: 'yes',
     notes: ''
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submissionResult, setSubmissionResult] = useState<FormSubmissionResult | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const selectRoleAndApply = (roleName: string) => {
     setFormData(prev => ({ ...prev, position: roleName }));
@@ -72,7 +82,7 @@ export const WorkingWithUsPage: React.FC<WorkingWithUsPageProps> = ({ easyRead }
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim()) {
       setFormError('Please enter your full name.');
@@ -86,12 +96,51 @@ export const WorkingWithUsPage: React.FC<WorkingWithUsPageProps> = ({ easyRead }
       setFormError('Please enter a valid email address.');
       return;
     }
+
+    const payload: FormSubmissionPayload = {
+      subject: `Job Application: ${formData.position} – ${formData.name.trim()}`,
+      senderName: formData.name.trim(),
+      senderEmail: formData.email.trim(),
+      fields: [
+        { label: 'Form Type', value: 'Job Application' },
+        { label: 'Full Name', value: formData.name.trim() },
+        { label: 'Contact Phone', value: formData.phone.trim() },
+        { label: 'Email Address', value: formData.email.trim() },
+        { label: 'Role Applying For', value: formData.position },
+        { label: 'Qualifications Held', value: formData.qualification },
+        { label: 'Driving Licence & Car', value: formData.canDrive },
+        { label: 'Prior Care Experience', value: formData.hasExperience },
+        { label: 'Background & Availability', value: formData.notes.trim() || 'Not provided' },
+      ],
+    };
+
     setFormError(null);
+    setFallbackMailto(null);
     setIsSubmitting(true);
-    setTimeout(() => {
+
+    try {
+      const result = await submitSiteForm(payload);
+      setSubmissionResult(result);
+    } catch {
+      const { mailtoUrl } = buildMailtoFallback(payload);
+      setFallbackMailto(mailtoUrl);
+      setFormError(
+        `We could not send your application automatically right now. Please click "Email ${CONTACT_INFO.email}" below or call ${CONTACT_INFO.mobileFormatted}.`
+      );
+    } finally {
       setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 600);
+    }
+  };
+
+  const handleCopyDetails = async () => {
+    if (!submissionResult) return;
+    try {
+      await navigator.clipboard.writeText(submissionResult.plainTextSummary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Ignore clipboard failures on restricted browsers
+    }
   };
 
   const vacancyOverview = [
@@ -440,19 +489,53 @@ export const WorkingWithUsPage: React.FC<WorkingWithUsPageProps> = ({ easyRead }
         {/* Quick Application Form Card */}
         <div ref={applicationFormRef} id="application-form" className="scroll-mt-24">
           <Card className="p-6 sm:p-8 gap-6">
-            {isSubmitted ? (
+            {submissionResult ? (
               <div className="py-12 text-center space-y-4 max-w-md mx-auto">
-                <div className="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-8 h-8" />
-                </div>
-                <h3 className="font-display text-2xl font-semibold text-foreground">Application Received!</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Thank you for applying to join Support to Lead. Our Registered Manager and recruitment team in Oldham will review your information and get in touch within 24–48 hours for an informal discussion.
-                </p>
+                {submissionResult.mode === 'direct' ? (
+                  <>
+                    <div className="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
+                      <CheckCircle2 className="w-8 h-8" />
+                    </div>
+                    <h3 className="font-display text-2xl font-semibold text-foreground">Application Sent!</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      Thank you for applying to join Support to Lead. Your application has been sent to <strong>{CONTACT_INFO.email}</strong>, and our management team in Oldham will get in touch within 24–48 hours.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="w-16 h-16 bg-secondary text-primary rounded-full flex items-center justify-center mx-auto">
+                      <Mail className="w-8 h-8" />
+                    </div>
+                    <h3 className="font-display text-2xl font-semibold text-foreground">Send Your Application Email</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      Your application details have been prepared for <strong>{CONTACT_INFO.email}</strong>. Click send in your email app to deliver it, or copy the details below to paste into webmail.
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <Button asChild size="sm">
+                        <a href={submissionResult.mailtoUrl}>
+                          <Mail className="w-4 h-4" />
+                          <span>Open Email App</span>
+                        </a>
+                      </Button>
+                      <Button type="button" variant="outline" size="sm" onClick={handleCopyDetails}>
+                        {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                        <span>{copied ? 'Details Copied' : 'Copy Details'}</span>
+                      </Button>
+                    </div>
+                  </>
+                )}
                 <div className="p-3 bg-secondary rounded-xl text-xs text-muted-foreground">
                   Role Applied For: <strong className="text-foreground">{formData.position}</strong>
                 </div>
-                <Button type="button" variant="link" size="sm" onClick={() => setIsSubmitted(false)}>
+                <Button
+                  type="button"
+                  variant="link"
+                  size="sm"
+                  onClick={() => {
+                    setSubmissionResult(null);
+                    setCopied(false);
+                  }}
+                >
                   Submit another application or update details
                 </Button>
               </div>
@@ -469,9 +552,17 @@ export const WorkingWithUsPage: React.FC<WorkingWithUsPageProps> = ({ easyRead }
                 {formError && (
                   <div
                     role="alert"
-                    className="rounded-lg border border-destructive/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-destructive"
+                    className="rounded-lg border border-destructive/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-destructive space-y-2"
                   >
-                    {formError}
+                    <p>{formError}</p>
+                    {fallbackMailto && (
+                      <Button asChild size="sm" variant="outline" className="bg-white text-foreground">
+                        <a href={fallbackMailto}>
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>Email {CONTACT_INFO.email}</span>
+                        </a>
+                      </Button>
+                    )}
                   </div>
                 )}
 
